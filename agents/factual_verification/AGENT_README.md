@@ -45,6 +45,14 @@ labels are required; multiple or missing matches are inconclusive. A
 mismatching value is called incorrect only for an unqualified single value
 of a configured exclusive relation.
 
+Entity resolution also checks Wikidata P31 (instance of) statements and
+traverses P279 (subclass of) statements to validate candidate types. Exact
+English labels take precedence over alias-only matches. A unique
+type-compatible candidate can be selected when other exact matches are
+incompatible or have incomplete P31/P279 evidence. If multiple candidates
+remain type-compatible, or if a sole candidate has missing type evidence,
+the claim remains insufficient rather than guessing.
+
 The client is injectable so tests and later providers can supply reproducible
 evidence without network access.
 

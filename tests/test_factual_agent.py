@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from urllib.error import HTTPError
 
 import pytest
 
@@ -82,12 +83,25 @@ def _wikidata_client(
             "entities": {
                 "Q843": {
                     "claims": {
+                        "P31": [
+                            {"mainsnak": {"datavalue": {"value": {"id": "Q6256"}}}}
+                        ],
                         "P36": claims,
                         "P38": claims,
                         "P17": claims,
                         "P6": claims,
                     }
-                }
+                },
+                "Q1362": {
+                    "claims": {
+                        "P31": [{"mainsnak": {"datavalue": {"value": {"id": "Q515"}}}}],
+                    }
+                },
+                "Q11739": {
+                    "claims": {
+                        "P31": [{"mainsnak": {"datavalue": {"value": {"id": "Q515"}}}}],
+                    }
+                },
             }
         }
 
@@ -202,7 +216,7 @@ def test_api_failure_is_reported_without_claiming_verification(
     assert "TimeoutError" in result.explanation
 
 
-def test_ambiguous_entity_resolution_is_inconclusive(monkeypatch):
+def test_one_compatible_candidate_wins_over_unknown_candidate(monkeypatch):
     client = _wikidata_client(
         monkeypatch,
         [_claim("Q1362")],
@@ -214,8 +228,111 @@ def test_ambiguous_entity_resolution_is_inconclusive(monkeypatch):
 
     result = client.verify_claim("Pakistan", "Capital", "Islamabad")
 
+    assert result.verdict == "FACTUALLY_CORRECT"
+    assert result.evidence_source.endswith("/Q843")
+
+
+def test_multiple_compatible_entity_candidates_remain_ambiguous(monkeypatch):
+    client = _wikidata_client(monkeypatch, [_claim("Q1362")])
+    client._request_json = lambda params: (
+        {"search": [
+            {"id": "Q843", "label": "Pakistan"},
+            {"id": "Q844", "label": "Pakistan"},
+        ]}
+        if params["action"] == "wbsearchentities"
+        else {
+            "entities": {
+                "Q843": {"claims": {"P31": [{"mainsnak": {"datavalue": {"value": {"id": "Q6256"}}}}], "P36": [_claim("Q1362")]}},
+                "Q844": {"claims": {"P31": [{"mainsnak": {"datavalue": {"value": {"id": "Q6256"}}}}], "P36": [_claim("Q1362")]}},
+                "Q1362": {"claims": {"P31": [{"mainsnak": {"datavalue": {"value": {"id": "Q515"}}}}]}},
+            }
+        }
+    )
+
+    result = client.verify_claim("Pakistan", "Capital", "Islamabad")
+
     assert result.verdict == "INSUFFICIENT_EVIDENCE"
     assert "ambiguous" in result.explanation
+
+
+def test_missing_p31_entity_type_remains_insufficient(monkeypatch):
+    client = _wikidata_client(monkeypatch, [_claim("Q1362")])
+    client._request_json = lambda params: (
+        {"search": [{"id": "Q843", "label": "Pakistan"}]}
+        if params["action"] == "wbsearchentities"
+        else {
+            "entities": {
+                "Q843": {"claims": {"P36": [_claim("Q1362")]}},
+                "Q1362": {"claims": {"P31": [{"mainsnak": {"datavalue": {"value": {"id": "Q515"}}}}]}},
+            }
+        }
+    )
+
+    result = client.verify_claim("Pakistan", "Capital", "Islamabad")
+
+    assert result.verdict == "INSUFFICIENT_EVIDENCE"
+    assert "P31/P279" in result.explanation
+
+
+def test_alias_only_match_resolves_when_type_is_verified(monkeypatch):
+    client = WikidataClient()
+
+    def mock_request(params):
+        if params["action"] == "wbsearchentities":
+            if params["search"] == "Pakistan":
+                return {"search": [{
+                    "id": "Q843",
+                    "label": "Islamic Republic of Pakistan",
+                    "aliases": [{"value": "Pakistan"}],
+                }]}
+            return {"search": [{"id": "Q1362", "label": "Islamabad"}]}
+        return {
+            "entities": {
+                "Q843": {
+                    "claims": {
+                        "P31": [{"mainsnak": {"datavalue": {"value": {"id": "Q6256"}}}}],
+                        "P36": [_claim("Q1362")],
+                    }
+                },
+                "Q1362": {
+                    "claims": {
+                        "P31": [{"mainsnak": {"datavalue": {"value": {"id": "Q515"}}}}],
+                    }
+                },
+            }
+        }
+
+    monkeypatch.setattr(client, "_request_json", mock_request)
+    result = client.verify_claim("Pakistan", "Capital", "Islamabad")
+
+    assert result.verdict == "FACTUALLY_CORRECT"
+
+
+def test_http_429_retries_then_succeeds(monkeypatch):
+    client = WikidataClient()
+    attempts = {"count": 0}
+
+    def mock_urlopen(request, timeout):
+        attempts["count"] += 1
+        if attempts["count"] == 1:
+            raise HTTPError(request.full_url, 429, "rate limited", {}, None)
+        return type("Response", (), {
+            "__enter__": lambda self: self,
+            "__exit__": lambda self, *args: None,
+            "read": lambda self: b'{"ok": true}',
+        })()
+
+    monkeypatch.setattr(
+        "agents.factual_verification.factual_agent.urlopen", mock_urlopen
+    )
+    monkeypatch.setattr(
+        "agents.factual_verification.factual_agent.time.sleep", lambda _: None
+    )
+
+    payload = client._request_json({"action": "test", "format": "json"})
+
+    assert attempts["count"] == 2
+    assert payload == {"ok": True}
 
 
 def test_wikidata_single_capital_match_is_correct(monkeypatch):
@@ -268,6 +385,18 @@ def test_unsupported_relation_and_multi_value_mismatch_are_inconclusive(
 
 def test_head_of_government_uses_p6_mapping(monkeypatch):
     client = _wikidata_client(monkeypatch, [_claim("Q1362")])
+    original_request = client._request_json
+
+    def person_response(params):
+        payload = original_request(params)
+        entities = payload.get("entities")
+        if isinstance(entities, dict) and "Q1362" in entities:
+            entities["Q1362"]["claims"]["P31"] = [
+                {"mainsnak": {"datavalue": {"value": {"id": "Q5"}}}}
+            ]
+        return payload
+
+    monkeypatch.setattr(client, "_request_json", person_response)
 
     result = client.verify_claim(
         "Pakistan", "Head of Government", "Islamabad"

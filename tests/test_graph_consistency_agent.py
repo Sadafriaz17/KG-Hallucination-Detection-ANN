@@ -59,6 +59,17 @@ def test_multiple_currencies_are_not_automatic_conflicts(agent):
     assert all(r["verdict"] == "CONSISTENT" for r in results)
 
 
+def test_multiple_official_languages_are_not_automatic_conflicts(agent):
+    triples = [
+        make_triple("T001", "Country A", "Official language", "Language X"),
+        make_triple("T002", "Country A", "Official language", "Language Y"),
+    ]
+
+    results = agent.verify_batch(triples)
+
+    assert all(r["verdict"] == "CONSISTENT" for r in results)
+
+
 def test_subjective_relation_is_uncertain(agent):
     triples = [
         make_triple(

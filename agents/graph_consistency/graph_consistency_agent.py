@@ -37,7 +37,6 @@ class GraphConsistencyAgent:
         "largest city",
         "largest urban area",
         "head of government",
-        "official language",
     }
 
     # These relations cannot be reliably judged without a defined

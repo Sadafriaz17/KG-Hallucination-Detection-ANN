@@ -10,12 +10,14 @@ from __future__ import annotations
 
 import json
 import os
+import time
 from collections.abc import Mapping, Sequence
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Optional, Protocol
 from urllib.parse import urlencode
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from config.config import Config
@@ -100,6 +102,21 @@ class WikidataClient:
         "country": ("P17", "country", False),
         "head of government": ("P6", "head of government", False),
     }
+    COUNTRY_TYPE_IDS = {
+        "Q6256",       # country
+        "Q3624078",    # sovereign state
+        "Q3024240",    # historical country
+        "Q15935217",   # dependent territory
+    }
+    CITY_TYPE_IDS = {
+        "Q515",        # city
+        "Q486972",     # human settlement
+        "Q5119",       # capital
+    }
+    CURRENCY_TYPE_IDS = {"Q8142"}     # currency
+    CONTINENT_TYPE_IDS = {"Q5107"}    # continent
+    LANGUAGE_TYPE_IDS = {"Q34770"}    # language
+    PERSON_TYPE_IDS = {"Q5"}          # human
 
     def __init__(self, timeout: float = 10.0) -> None:
         self.timeout = timeout
@@ -127,11 +144,15 @@ class WikidataClient:
                 ),
             )
 
-        subject_match, subject_issue = self._resolve_entity(subject)
+        subject_match, subject_issue = self._resolve_entity(
+            subject, relation=relation_key, role="subject"
+        )
         if subject_match is None:
             return self._inconclusive(subject_issue)
 
-        object_match, object_issue = self._resolve_entity(object_value)
+        object_match, object_issue = self._resolve_entity(
+            object_value, relation=relation_key, role="object"
+        )
         if object_match is None:
             return self._inconclusive(object_issue)
 
@@ -272,28 +293,234 @@ class WikidataClient:
         )
 
     def _resolve_entity(
-        self, label: str
+        self,
+        label: str,
+        *,
+        relation: Optional[str] = None,
+        role: str = "subject",
     ) -> tuple[Optional[dict[str, Any]], str]:
-        matches = [
+        exact_matches = [
             item
             for item in self._search_entities(label)
             if isinstance(item.get("label"), str)
             and item["label"].casefold() == label.casefold()
             and isinstance(item.get("id"), str)
         ]
+        alias_matches: list[dict[str, Any]] = []
+        if not exact_matches:
+            alias_matches = [
+                item
+                for item in self._search_entities(label)
+                if isinstance(item.get("id"), str)
+                and self._is_alias_match(item, label)
+            ]
+        matches = exact_matches or alias_matches
+
+        if not matches:
+            return None, (
+                f"Wikidata returned no exact English-label or alias match "
+                f"for '{label}'; the entity could not be resolved."
+            )
+
         if len(matches) == 1:
-            return matches[0], ""
-        if len(matches) > 1:
+            candidate = matches[0]
+            status = self._candidate_type_status(candidate["id"], relation, role)
+            if status == "INCOMPATIBLE":
+                return None, (
+                    f"Wikidata's exact label match for '{label}' is "
+                    "incompatible with the expected entity type."
+                )
+            if status == "UNKNOWN":
+                # A single candidate is not ambiguous, but its type evidence is
+                # incomplete.  Do not use it for an incorrect factual verdict.
+                if not exact_matches and alias_matches:
+                    return None, (
+                        f"Wikidata found an alias-only match for '{label}', "
+                        "but its entity type could not be established."
+                    )
+                return None, (
+                    f"Wikidata found an exact match for '{label}', but its "
+                    "entity type could not be established from P31/P279 "
+                    "evidence."
+                )
+            return candidate, ""
+
+        statuses: dict[str, str] = {}
+        compatible: list[dict[str, Any]] = []
+        unknown: list[dict[str, Any]] = []
+        incompatible: list[dict[str, Any]] = []
+        for candidate in matches:
+            status = self._candidate_type_status(
+                candidate["id"], relation, role
+            )
+            statuses[candidate["id"]] = status
+            if status == "COMPATIBLE":
+                compatible.append(candidate)
+            elif status == "UNKNOWN":
+                unknown.append(candidate)
+            else:
+                incompatible.append(candidate)
+
+        if len(compatible) == 1:
+            # Unknown candidates may have incomplete P31/P279 data or failed
+            # class traversal.  They are not sufficient evidence of
+            # ambiguity.  Incompatible candidates are conclusively unrelated.
+            return compatible[0], ""
+
+        if len(compatible) > 1:
             issue = (
                 f"Wikidata returned multiple exact English-label matches "
-                f"for '{label}'; the entity is ambiguous."
+                f"for '{label}', and {len(compatible)} are type-compatible; "
+                "the entity is ambiguous."
             )
+            return None, issue
+
+        if compatible:
+            return compatible[0], ""
+
+        if unknown:
+            return None, (
+                f"Wikidata returned multiple exact matches for '{label}', "
+                "but the candidate entity types could not be established "
+                "from complete P31/P279 evidence."
+            )
+
+        return None, (
+            f"Wikidata returned matches for '{label}', but every candidate "
+            "was incompatible with the expected entity type."
+        )
+
+    @staticmethod
+    def _is_alias_match(item: dict[str, Any], label: str) -> bool:
+        aliases = item.get("aliases")
+        if isinstance(aliases, dict):
+            values = aliases.get("en", [])
+        elif isinstance(aliases, list):
+            values = aliases
         else:
-            issue = (
-                f"Wikidata returned no exact English-label match for "
-                f"'{label}'; the entity could not be resolved."
-            )
-        return None, issue
+            values = []
+        if not isinstance(values, list):
+            return False
+        wanted = label.casefold()
+        for value in values:
+            text = value.get("value") if isinstance(value, dict) else value
+            if isinstance(text, str) and text.casefold() == wanted:
+                return True
+        return False
+
+    def _candidate_type_status(
+        self,
+        entity_id: str,
+        relation: Optional[str],
+        role: str,
+    ) -> str:
+        expected = self._expected_type_ids(relation, role)
+        if not expected:
+            return "COMPATIBLE"
+        try:
+            entity = self._get_entity(entity_id)
+            claims = entity.get("claims")
+            if not isinstance(claims, dict) or "P31" not in claims:
+                return "UNKNOWN"
+            direct_classes = {
+                target
+                for statement in claims.get("P31", [])
+                if isinstance(statement, dict)
+                for target in [self._statement_target_id(statement)]
+                if isinstance(target, str)
+            }
+            if direct_classes.intersection(expected):
+                return "COMPATIBLE"
+            classes = self._collect_instance_and_subclass_ids(entity_id)
+        except (KeyError, TypeError, ValueError):
+            return "UNKNOWN"
+        if not classes:
+            return "UNKNOWN"
+        overlap = classes.intersection(expected)
+        if overlap:
+            return "COMPATIBLE"
+        return "INCOMPATIBLE"
+
+    def _expected_type_ids(
+        self, relation: Optional[str], role: str
+    ) -> set[str]:
+        if role == "subject":
+            if relation in (
+                "capital", "capital city", "currency", "continent",
+                "official language", "country", "head of government",
+            ):
+                return set(self.COUNTRY_TYPE_IDS)
+            return set()
+        if relation == "capital" or relation == "capital city":
+            return set(self.CITY_TYPE_IDS)
+        if relation == "currency":
+            return set(self.CURRENCY_TYPE_IDS)
+        if relation == "continent":
+            return set(self.CONTINENT_TYPE_IDS)
+        if relation == "official language":
+            return set(self.LANGUAGE_TYPE_IDS)
+        if relation == "head of government":
+            return set(self.PERSON_TYPE_IDS)
+        if relation == "country":
+            return set(self.COUNTRY_TYPE_IDS)
+        return set()
+
+    def _collect_instance_and_subclass_ids(self, entity_id: str) -> set[str]:
+        """Collect P31 classes and P279 ancestors with bounded traversal."""
+        entity = self._get_entity(entity_id)
+        claims = entity.get("claims")
+        if not isinstance(claims, dict):
+            raise ValueError("Wikidata entity response omitted P31/P279 claims.")
+
+        direct_classes: set[str] = set()
+        for statement in claims.get("P31", []):
+            if not isinstance(statement, dict):
+                continue
+            target = self._statement_target_id(statement)
+            if target:
+                direct_classes.add(target)
+
+        if "P31" not in claims:
+            return set()
+        if not direct_classes:
+            return set()
+
+        result = set(direct_classes)
+        pending = list(direct_classes)
+        visited: set[str] = set()
+        while pending:
+            class_id = pending.pop()
+            if class_id in visited:
+                continue
+            visited.add(class_id)
+            class_entity = self._get_entity(class_id)
+            class_claims = class_entity.get("claims")
+            if not isinstance(class_claims, dict):
+                continue
+            for statement in class_claims.get("P279", []):
+                if not isinstance(statement, dict):
+                    continue
+                target = self._statement_target_id(statement)
+                if target and target not in result:
+                    result.add(target)
+                    pending.append(target)
+            if len(visited) >= 25:
+                break
+        return result
+
+    @staticmethod
+    def _statement_target_id(statement: dict[str, Any]) -> Optional[str]:
+        snak = statement.get("mainsnak")
+        if not isinstance(snak, dict):
+            return None
+        datavalue = snak.get("datavalue")
+        if not isinstance(datavalue, dict):
+            return None
+        value = datavalue.get("value")
+        if not isinstance(value, dict):
+            return None
+        target_id = value.get("id")
+        return target_id if isinstance(target_id, str) else None
 
     def _search_entities(self, label: str) -> list[dict[str, Any]]:
         cache_key = label.casefold()
@@ -345,8 +572,31 @@ class WikidataClient:
         """Perform one API request and decode its JSON response."""
         url = f"{self.API_URL}?{urlencode(params)}"
         request = Request(url, headers={"User-Agent": self.user_agent})
-        with urlopen(request, timeout=self.timeout) as response:
-            payload = json.loads(response.read().decode("utf-8"))
+        last_error: Optional[BaseException] = None
+        for attempt in range(3):
+            try:
+                with urlopen(request, timeout=self.timeout) as response:
+                    payload = json.loads(response.read().decode("utf-8"))
+                break
+            except HTTPError as exc:
+                last_error = exc
+                if exc.code not in (429, 503) or attempt == 2:
+                    raise
+                retry_after = exc.headers.get("Retry-After") if exc.headers else None
+                try:
+                    delay = float(retry_after) if retry_after is not None else 0.5 * (2 ** attempt)
+                except (TypeError, ValueError):
+                    delay = 0.5 * (2 ** attempt)
+                time.sleep(delay)
+            except (TimeoutError, ConnectionError, OSError) as exc:
+                last_error = exc
+                if attempt == 2:
+                    raise
+                time.sleep(0.5 * (2 ** attempt))
+        else:
+            raise RuntimeError(
+                f"Wikidata request failed after retries: {last_error}"
+            )
         if not isinstance(payload, dict):
             raise ValueError("Wikidata returned a non-object JSON response.")
         return payload
