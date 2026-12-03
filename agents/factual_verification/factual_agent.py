@@ -9,11 +9,14 @@ unambiguously or supported by retrieved statements remain inconclusive.
 from __future__ import annotations
 
 import json
+import math
 import os
+import re
 import time
 from collections.abc import Mapping, Sequence
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any, Optional, Protocol
 from urllib.parse import urlencode
@@ -33,6 +36,7 @@ class EvidenceAssessment:
     evidence: str = ""
     evidence_source: str = ""
     explanation: str = ""
+    evidence_status: Optional[str] = None
 
 
 class FactualEvidenceProvider(Protocol):
@@ -54,6 +58,17 @@ class FactualVerificationResult:
     evidence: str
     explanation: str
     evidence_source: str
+    evidence_status: Optional[str] = None
+
+    EVIDENCE_STATUSES = (
+        "OK",
+        "API_ERROR",
+        "RATE_LIMITED",
+        "UNSUPPORTED_RELATION",
+        "AMBIGUOUS_ENTITY",
+        "INSUFFICIENT_EVIDENCE",
+        "INVALID_INPUT",
+    )
 
     def __post_init__(self) -> None:
         valid_verdicts = set(Config.FACTUAL_VERDICTS)
@@ -66,6 +81,14 @@ class FactualVerificationResult:
             raise ValueError(
                 f"confidence must be in [0.0, 1.0], got {self.confidence}"
             )
+        if (
+            self.evidence_status is not None
+            and self.evidence_status not in self.EVIDENCE_STATUSES
+        ):
+            raise ValueError(
+                f"Invalid evidence_status '{self.evidence_status}'. "
+                f"Must be one of: {self.EVIDENCE_STATUSES}"
+            )
         if self.verdict != "INSUFFICIENT_EVIDENCE" and (
             not self.evidence.strip() or not self.evidence_source.strip()
         ):
@@ -75,7 +98,10 @@ class FactualVerificationResult:
 
     def to_dict(self) -> dict[str, Any]:
         """Return a plain dictionary suitable for JSON serialisation."""
-        return asdict(self)
+        result = asdict(self)
+        if self.evidence_status is None:
+            result.pop("evidence_status")
+        return result
 
     def to_json(self, indent: int = 2) -> str:
         """Return this result as JSON."""
@@ -98,6 +124,7 @@ class WikidataClient:
         "capital city": ("P36", "capital", True),
         "currency": ("P38", "currency", False),
         "continent": ("P30", "continent", False),
+        "largest city": ("P13574", "most populous urban area", False),
         "official language": ("P37", "official language", False),
         "country": ("P17", "country", False),
         "head of government": ("P6", "head of government", False),
@@ -118,8 +145,22 @@ class WikidataClient:
     LANGUAGE_TYPE_IDS = {"Q34770"}    # language
     PERSON_TYPE_IDS = {"Q5"}          # human
 
-    def __init__(self, timeout: float = 10.0) -> None:
+    def __init__(
+        self,
+        timeout: float = 10.0,
+        *,
+        max_retries: int = 2,
+        max_retry_delay: float = 10.0,
+    ) -> None:
+        if timeout <= 0:
+            raise ValueError("timeout must be greater than zero.")
+        if max_retries < 0:
+            raise ValueError("max_retries cannot be negative.")
+        if max_retry_delay < 0:
+            raise ValueError("max_retry_delay cannot be negative.")
         self.timeout = timeout
+        self.max_retries = max_retries
+        self.max_retry_delay = max_retry_delay
         load_dotenv(Config.DATASET_DIR.parent / ".env")
         self.user_agent = os.getenv(
             Config.WIKIDATA_USER_AGENT_ENV,
@@ -127,11 +168,41 @@ class WikidataClient:
         )
         self._search_cache: dict[str, list[dict[str, Any]]] = {}
         self._entity_cache: dict[str, dict[str, Any]] = {}
+        self._rate_limit_error: Optional[HTTPError] = None
 
     def verify_claim(
         self, subject: str, relation: str, object_value: str
     ) -> EvidenceAssessment:
         """Resolve the claim and compare it with Wikidata statements."""
+        return self._verify_claim(subject, relation, object_value)
+
+    def verify_claim_with_qids(
+        self,
+        subject: str,
+        relation: str,
+        object_value: str,
+        *,
+        subject_qid: Optional[str] = None,
+        object_qid: Optional[str] = None,
+    ) -> EvidenceAssessment:
+        """Verify a claim while preferring supplied, label-checked QIDs."""
+        return self._verify_claim(
+            subject,
+            relation,
+            object_value,
+            subject_qid=subject_qid,
+            object_qid=object_qid,
+        )
+
+    def _verify_claim(
+        self,
+        subject: str,
+        relation: str,
+        object_value: str,
+        *,
+        subject_qid: Optional[str] = None,
+        object_qid: Optional[str] = None,
+    ) -> EvidenceAssessment:
         relation_key = " ".join(relation.casefold().replace("_", " ").split())
         property_spec = self.RELATION_PROPERTIES.get(relation_key)
         if property_spec is None:
@@ -142,19 +213,32 @@ class WikidataClient:
                     f"The relation '{relation}' has no configured Wikidata "
                     "property mapping; no factual verdict was inferred."
                 ),
+                evidence_status="UNSUPPORTED_RELATION",
             )
 
         subject_match, subject_issue = self._resolve_entity(
-            subject, relation=relation_key, role="subject"
+            subject,
+            relation=relation_key,
+            role="subject",
+            qid=subject_qid,
         )
         if subject_match is None:
-            return self._inconclusive(subject_issue)
+            return self._inconclusive(
+                subject_issue,
+                evidence_status=self._resolution_status(subject_issue),
+            )
 
         object_match, object_issue = self._resolve_entity(
-            object_value, relation=relation_key, role="object"
+            object_value,
+            relation=relation_key,
+            role="object",
+            qid=object_qid,
         )
         if object_match is None:
-            return self._inconclusive(object_issue)
+            return self._inconclusive(
+                object_issue,
+                evidence_status=self._resolution_status(object_issue),
+            )
 
         property_id, property_label, exclusive = property_spec
         subject_id = subject_match["id"]
@@ -213,34 +297,50 @@ class WikidataClient:
             not statement.get("qualifiers")
             for statement in matching_statements
         ):
+            matched_context = "; ".join(
+                self._statement_context(statement)
+                for statement in matching_statements
+            )
             return EvidenceAssessment(
                 verdict="FACTUALLY_CORRECT",
                 confidence=0.9,
                 evidence=(
-                    f"Wikidata item {subject_id} lists item {object_id} "
-                    f"for the {property_label} property ({property_id})."
+                    f"Wikidata item {subject_id} "
+                    f"({self._entity_description(subject_match)}) has "
+                    f"{property_id} ({property_label}) statement for item "
+                    f"{object_id} ({self._entity_description(object_match)}); "
+                    f"{matched_context}."
                 ),
                 evidence_source=source,
                 explanation=(
-                    f"The retrieved Wikidata statement directly matches "
-                    f"'{subject} — {relation} — {object_value}'."
+                    f"Resolved '{subject}' to {subject_id} and "
+                    f"'{object_value}' to {object_id} using "
+                    f"{self._resolution_basis(subject_match)} and "
+                    f"{self._resolution_basis(object_match)}. The retrieved "
+                    "Wikidata statement directly matches the claim."
                 ),
+                evidence_status="OK",
             )
 
         if matching_statements:
+            matched_context = "; ".join(
+                self._statement_context(statement)
+                for statement in matching_statements
+            )
             return EvidenceAssessment(
                 verdict="INSUFFICIENT_EVIDENCE",
                 confidence=0.0,
                 evidence=(
-                    f"Wikidata item {subject_id} lists item {object_id} "
-                    f"for the qualified {property_label} property "
-                    f"({property_id})."
+                    f"Wikidata item {subject_id} has qualified "
+                    f"{property_id} ({property_label}) statement for item "
+                    f"{object_id}; {matched_context}."
                 ),
                 evidence_source=source,
                 explanation=(
                     "The matching statement is qualified, but the triple "
                     "does not specify the relevant qualifier context."
                 ),
+                evidence_status="INSUFFICIENT_EVIDENCE",
             )
 
         if not targets:
@@ -254,12 +354,17 @@ class WikidataClient:
                     f"{property_label} statement ({property_id}); absence "
                     "of a statement is not evidence that the claim is false."
                 ),
+                evidence_status="INSUFFICIENT_EVIDENCE",
             )
 
         evidence = (
-            f"Wikidata item {subject_id} lists {', '.join(targets)} for the "
-            f"{property_label} property ({property_id}); the queried object "
-            f"is {object_id}."
+            f"Wikidata item {subject_id} has {property_id} ({property_label}) "
+            f"statement target(s) {', '.join(targets)}; queried object is "
+            f"{object_id}. Retrieved statement context: "
+            + "; ".join(
+                f"target {target}: {self._statement_context(statement)}"
+                for statement, target in target_statements
+            )
         )
         can_conclude_incorrect = (
             exclusive
@@ -278,6 +383,7 @@ class WikidataClient:
                     f"Wikidata records a single unqualified {property_label} "
                     "value that differs from the queried object."
                 ),
+                evidence_status="OK",
             )
 
         return EvidenceAssessment(
@@ -290,6 +396,7 @@ class WikidataClient:
                 f"{property_label} values, but the retrieved statements do "
                 "not justify concluding that the claim is false."
             ),
+            evidence_status="INSUFFICIENT_EVIDENCE",
         )
 
     def _resolve_entity(
@@ -298,23 +405,44 @@ class WikidataClient:
         *,
         relation: Optional[str] = None,
         role: str = "subject",
+        qid: Optional[str] = None,
     ) -> tuple[Optional[dict[str, Any]], str]:
+        label_is_qid = self._is_qid(label)
+        if qid is None and label_is_qid:
+            qid = label
+        if qid is not None:
+            if label_is_qid and label.strip() != qid.strip():
+                return None, (
+                    f"Supplied {role} QID {qid} does not match the QID "
+                    f"provided as the {role} value '{label}'."
+                )
+            return self._resolve_supplied_qid(
+                label,
+                qid,
+                relation=relation,
+                role=role,
+                label_is_qid=label_is_qid,
+            )
+
         exact_matches = [
-            item
+            {**item, "_resolution_basis": "exact English label"}
             for item in self._search_entities(label)
             if isinstance(item.get("label"), str)
             and item["label"].casefold() == label.casefold()
             and isinstance(item.get("id"), str)
         ]
+        exact_matches = self._unique_candidates(exact_matches)
         alias_matches: list[dict[str, Any]] = []
         if not exact_matches:
             alias_matches = [
-                item
+                {**item, "_resolution_basis": "English alias"}
                 for item in self._search_entities(label)
                 if isinstance(item.get("id"), str)
                 and self._is_alias_match(item, label)
             ]
+            alias_matches = self._unique_candidates(alias_matches)
         matches = exact_matches or alias_matches
+        match_kind = "exact English-label" if exact_matches else "alias"
 
         if not matches:
             return None, (
@@ -327,7 +455,7 @@ class WikidataClient:
             status = self._candidate_type_status(candidate["id"], relation, role)
             if status == "INCOMPATIBLE":
                 return None, (
-                    f"Wikidata's exact label match for '{label}' is "
+                    f"Wikidata's {match_kind} match for '{label}' is "
                     "incompatible with the expected entity type."
                 )
             if status == "UNKNOWN":
@@ -345,7 +473,6 @@ class WikidataClient:
                 )
             return candidate, ""
 
-        statuses: dict[str, str] = {}
         compatible: list[dict[str, Any]] = []
         unknown: list[dict[str, Any]] = []
         incompatible: list[dict[str, Any]] = []
@@ -353,7 +480,6 @@ class WikidataClient:
             status = self._candidate_type_status(
                 candidate["id"], relation, role
             )
-            statuses[candidate["id"]] = status
             if status == "COMPATIBLE":
                 compatible.append(candidate)
             elif status == "UNKNOWN":
@@ -361,34 +487,109 @@ class WikidataClient:
             else:
                 incompatible.append(candidate)
 
-        if len(compatible) == 1:
-            # Unknown candidates may have incomplete P31/P279 data or failed
-            # class traversal.  They are not sufficient evidence of
-            # ambiguity.  Incompatible candidates are conclusively unrelated.
+        if len(compatible) == 1 and len(incompatible) == len(matches) - 1:
             return compatible[0], ""
 
         if len(compatible) > 1:
             issue = (
-                f"Wikidata returned multiple exact English-label matches "
+                f"Wikidata returned multiple {match_kind} matches "
                 f"for '{label}', and {len(compatible)} are type-compatible; "
                 "the entity is ambiguous."
             )
             return None, issue
 
-        if compatible:
-            return compatible[0], ""
-
         if unknown:
             return None, (
-                f"Wikidata returned multiple exact matches for '{label}', "
-                "but the candidate entity types could not be established "
-                "from complete P31/P279 evidence."
+                f"Wikidata returned multiple {match_kind} matches "
+                f"for '{label}', but at least one competing candidate's "
+                "type could not be established from P31/P279 evidence; "
+                "the entity remains ambiguous."
             )
 
         return None, (
             f"Wikidata returned matches for '{label}', but every candidate "
             "was incompatible with the expected entity type."
         )
+
+    def _resolve_supplied_qid(
+        self,
+        label: str,
+        qid: str,
+        *,
+        relation: Optional[str],
+        role: str,
+        label_is_qid: bool,
+    ) -> tuple[Optional[dict[str, Any]], str]:
+        qid = qid.strip()
+        if not self._is_qid(qid):
+            return None, f"Supplied {role} QID '{qid}' is invalid."
+
+        entity = self._get_entity(qid)
+        candidate = self._candidate_from_entity(qid, entity)
+        if candidate is None:
+            return None, f"Wikidata returned no English label for QID {qid}."
+        if not label_is_qid and label and not (
+            candidate["label"].casefold() == label.casefold()
+            or self._is_alias_match(candidate, label)
+        ):
+            return None, (
+                f"Supplied {role} QID {qid} does not match the intended "
+                f"label '{label}'."
+            )
+
+        status = self._candidate_type_status(qid, relation, role)
+        if status != "COMPATIBLE":
+            detail = (
+                "incompatible with the expected entity type"
+                if status == "INCOMPATIBLE"
+                else "has insufficient entity-type evidence"
+            )
+            return None, f"Supplied {role} QID {qid} {detail}."
+        candidate["_resolution_basis"] = (
+            "supplied QID" if label_is_qid else "supplied QID and label check"
+        )
+        return candidate, ""
+
+    @staticmethod
+    def _is_qid(value: str) -> bool:
+        return re.fullmatch(r"Q[1-9][0-9]*", value) is not None
+
+    @staticmethod
+    def _candidate_from_entity(
+        entity_id: str, entity: dict[str, Any]
+    ) -> Optional[dict[str, Any]]:
+        labels = entity.get("labels")
+        aliases = entity.get("aliases")
+        descriptions = entity.get("descriptions")
+        english_label = labels.get("en") if isinstance(labels, dict) else None
+        label_value = (
+            english_label.get("value")
+            if isinstance(english_label, dict)
+            else None
+        )
+        english_description = (
+            descriptions.get("en") if isinstance(descriptions, dict) else None
+        )
+        description_value = (
+            english_description.get("value")
+            if isinstance(english_description, dict)
+            else None
+        )
+        english_aliases = aliases.get("en", []) if isinstance(aliases, dict) else []
+        return {
+            "id": entity_id,
+            "label": (
+                label_value.strip()
+                if isinstance(label_value, str) and label_value.strip()
+                else entity_id
+            ),
+            "description": (
+                description_value
+                if isinstance(description_value, str)
+                else ""
+            ),
+            "aliases": english_aliases,
+        }
 
     @staticmethod
     def _is_alias_match(item: dict[str, Any], label: str) -> bool:
@@ -431,15 +632,38 @@ class WikidataClient:
             }
             if direct_classes.intersection(expected):
                 return "COMPATIBLE"
-            classes = self._collect_instance_and_subclass_ids(entity_id)
+            if direct_classes.intersection(
+                self._incompatible_type_ids(relation, role)
+            ):
+                return "INCOMPATIBLE"
+            classes, complete = self._collect_instance_and_subclass_ids(
+                entity_id
+            )
         except (KeyError, TypeError, ValueError):
             return "UNKNOWN"
-        if not classes:
-            return "UNKNOWN"
-        overlap = classes.intersection(expected)
-        if overlap:
+        if classes.intersection(expected):
             return "COMPATIBLE"
-        return "INCOMPATIBLE"
+        if classes.intersection(
+            self._incompatible_type_ids(relation, role)
+        ):
+            return "INCOMPATIBLE"
+        if complete:
+            return "INCOMPATIBLE"
+        return "UNKNOWN"
+
+    def _incompatible_type_ids(
+        self, relation: Optional[str], role: str
+    ) -> set[str]:
+        expected = self._expected_type_ids(relation, role)
+        type_groups = (
+            set(self.COUNTRY_TYPE_IDS),
+            set(self.CITY_TYPE_IDS),
+            set(self.CURRENCY_TYPE_IDS),
+            set(self.CONTINENT_TYPE_IDS),
+            set(self.LANGUAGE_TYPE_IDS),
+            set(self.PERSON_TYPE_IDS),
+        )
+        return set().union(*type_groups).difference(expected)
 
     def _expected_type_ids(
         self, relation: Optional[str], role: str
@@ -447,7 +671,7 @@ class WikidataClient:
         if role == "subject":
             if relation in (
                 "capital", "capital city", "currency", "continent",
-                "official language", "country", "head of government",
+                "largest city", "official language", "head of government",
             ):
                 return set(self.COUNTRY_TYPE_IDS)
             return set()
@@ -457,6 +681,8 @@ class WikidataClient:
             return set(self.CURRENCY_TYPE_IDS)
         if relation == "continent":
             return set(self.CONTINENT_TYPE_IDS)
+        if relation == "largest city":
+            return set(self.CITY_TYPE_IDS)
         if relation == "official language":
             return set(self.LANGUAGE_TYPE_IDS)
         if relation == "head of government":
@@ -465,7 +691,9 @@ class WikidataClient:
             return set(self.COUNTRY_TYPE_IDS)
         return set()
 
-    def _collect_instance_and_subclass_ids(self, entity_id: str) -> set[str]:
+    def _collect_instance_and_subclass_ids(
+        self, entity_id: str
+    ) -> tuple[set[str], bool]:
         """Collect P31 classes and P279 ancestors with bounded traversal."""
         entity = self._get_entity(entity_id)
         claims = entity.get("claims")
@@ -481,13 +709,14 @@ class WikidataClient:
                 direct_classes.add(target)
 
         if "P31" not in claims:
-            return set()
+            return set(), False
         if not direct_classes:
-            return set()
+            return set(), False
 
         result = set(direct_classes)
         pending = list(direct_classes)
         visited: set[str] = set()
+        complete = True
         while pending:
             class_id = pending.pop()
             if class_id in visited:
@@ -496,22 +725,31 @@ class WikidataClient:
             class_entity = self._get_entity(class_id)
             class_claims = class_entity.get("claims")
             if not isinstance(class_claims, dict):
+                complete = False
                 continue
             for statement in class_claims.get("P279", []):
                 if not isinstance(statement, dict):
+                    complete = False
                     continue
                 target = self._statement_target_id(statement)
                 if target and target not in result:
                     result.add(target)
                     pending.append(target)
+                elif not target:
+                    complete = False
             if len(visited) >= 25:
+                complete = not pending
                 break
-        return result
+        return result, complete
 
     @staticmethod
     def _statement_target_id(statement: dict[str, Any]) -> Optional[str]:
+        if statement.get("rank") == "deprecated":
+            return None
         snak = statement.get("mainsnak")
         if not isinstance(snak, dict):
+            return None
+        if snak.get("snaktype", "value") != "value":
             return None
         datavalue = snak.get("datavalue")
         if not isinstance(datavalue, dict):
@@ -550,7 +788,8 @@ class WikidataClient:
                 {
                     "action": "wbgetentities",
                     "ids": entity_id,
-                    "props": "claims",
+                    "props": "claims|labels|aliases|descriptions",
+                    "languages": "en",
                     "format": "json",
                 }
             )
@@ -570,29 +809,50 @@ class WikidataClient:
 
     def _request_json(self, params: Mapping[str, str]) -> dict[str, Any]:
         """Perform one API request and decode its JSON response."""
+        if self._rate_limit_error is not None:
+            raise self._rate_limit_error
         url = f"{self.API_URL}?{urlencode(params)}"
         request = Request(url, headers={"User-Agent": self.user_agent})
         last_error: Optional[BaseException] = None
-        for attempt in range(3):
+        for attempt in range(self.max_retries + 1):
             try:
                 with urlopen(request, timeout=self.timeout) as response:
                     payload = json.loads(response.read().decode("utf-8"))
                 break
             except HTTPError as exc:
                 last_error = exc
-                if exc.code not in (429, 503) or attempt == 2:
+                if exc.code == 429:
+                    delay = self._retry_delay(exc, attempt)
+                    if delay is None:
+                        self._rate_limit_error = HTTPError(
+                            exc.url,
+                            exc.code,
+                            (
+                                "The required retry delay exceeds the "
+                                "configured maximum acceptable wait of "
+                                f"{self.max_retry_delay} seconds"
+                            ),
+                            exc.headers,
+                            exc.fp,
+                        )
+                        raise self._rate_limit_error from exc
+                    if attempt == self.max_retries:
+                        self._rate_limit_error = exc
+                        raise
+                    time.sleep(delay)
+                    continue
+                if exc.code not in (500, 502, 503, 504) or (
+                    attempt == self.max_retries
+                ):
                     raise
-                retry_after = exc.headers.get("Retry-After") if exc.headers else None
-                try:
-                    delay = float(retry_after) if retry_after is not None else 0.5 * (2 ** attempt)
-                except (TypeError, ValueError):
-                    delay = 0.5 * (2 ** attempt)
-                time.sleep(delay)
+                time.sleep(
+                    min(0.5 * (2 ** attempt), self.max_retry_delay)
+                )
             except (TimeoutError, ConnectionError, OSError) as exc:
                 last_error = exc
-                if attempt == 2:
+                if attempt == self.max_retries:
                     raise
-                time.sleep(0.5 * (2 ** attempt))
+                time.sleep(min(0.5 * (2 ** attempt), self.max_retry_delay))
         else:
             raise RuntimeError(
                 f"Wikidata request failed after retries: {last_error}"
@@ -601,13 +861,91 @@ class WikidataClient:
             raise ValueError("Wikidata returned a non-object JSON response.")
         return payload
 
+    def _retry_delay(
+        self, error: HTTPError, attempt: int
+    ) -> Optional[float]:
+        retry_after = (
+            error.headers.get("Retry-After") if error.headers else None
+        )
+        delay: float
+        if retry_after is not None:
+            try:
+                delay = float(retry_after)
+                if not math.isfinite(delay):
+                    raise ValueError("Retry-After must be finite.")
+            except ValueError:
+                try:
+                    retry_at = parsedate_to_datetime(retry_after)
+                    if retry_at.tzinfo is None:
+                        retry_at = retry_at.replace(tzinfo=timezone.utc)
+                    delay = (
+                        retry_at - datetime.now(tz=timezone.utc)
+                    ).total_seconds()
+                except (TypeError, ValueError, OverflowError):
+                    delay = 0.5 * (2 ** attempt)
+        else:
+            delay = 0.5 * (2 ** attempt)
+        delay = max(delay, 0.0)
+        if delay > self.max_retry_delay:
+            return None
+        return delay
+
     @staticmethod
-    def _inconclusive(explanation: str) -> EvidenceAssessment:
+    def _unique_candidates(
+        candidates: list[dict[str, Any]]
+    ) -> list[dict[str, Any]]:
+        unique: dict[str, dict[str, Any]] = {}
+        for candidate in candidates:
+            entity_id = candidate.get("id")
+            if isinstance(entity_id, str):
+                unique.setdefault(entity_id, candidate)
+        return list(unique.values())
+
+    @staticmethod
+    def _resolution_basis(candidate: dict[str, Any]) -> str:
+        label = candidate.get("label", "unknown label")
+        basis = candidate.get("_resolution_basis", "entity search result")
+        return f"{basis} '{label}'"
+
+    @staticmethod
+    def _entity_description(candidate: dict[str, Any]) -> str:
+        label = candidate.get("label")
+        description = candidate.get("description")
+        if isinstance(label, str) and isinstance(description, str) and description:
+            return f"{label}; description: {description}"
+        if isinstance(label, str):
+            return label
+        return "label unavailable"
+
+    @staticmethod
+    def _statement_context(statement: dict[str, Any]) -> str:
+        rank = statement.get("rank", "normal")
+        qualifiers = statement.get("qualifiers")
+        if qualifiers:
+            serialized = json.dumps(
+                qualifiers, ensure_ascii=False, sort_keys=True
+            )
+            return f"rank={rank}, qualifiers={serialized}"
+        return f"rank={rank}, no qualifiers"
+
+    @staticmethod
+    def _inconclusive(
+        explanation: str,
+        *,
+        evidence_status: str = "INSUFFICIENT_EVIDENCE",
+    ) -> EvidenceAssessment:
         return EvidenceAssessment(
             verdict="INSUFFICIENT_EVIDENCE",
             confidence=0.0,
             explanation=explanation,
+            evidence_status=evidence_status,
         )
+
+    @staticmethod
+    def _resolution_status(explanation: str) -> str:
+        if "ambiguous" in explanation.casefold():
+            return "AMBIGUOUS_ENTITY"
+        return "INSUFFICIENT_EVIDENCE"
 
 
 class FactualVerificationAgent:
@@ -633,15 +971,36 @@ class FactualVerificationAgent:
             return self._insufficient(
                 triple_id,
                 f"Invalid triple: {validation_error}",
+                evidence_status="INVALID_INPUT",
             )
 
         assert isinstance(triple, Mapping)
+        subject_qid = self._optional_qid(triple, "subject_qid")
+        object_qid = self._optional_qid(triple, "object_qid")
         try:
-            assessment = self.client.verify_claim(
+            claim = (
                 triple["subject"].strip(),
                 triple["relation"].strip(),
                 triple["object"].strip(),
             )
+            if subject_qid or object_qid:
+                verify_with_qids = getattr(
+                    self.client, "verify_claim_with_qids", None
+                )
+                if not callable(verify_with_qids):
+                    return self._insufficient(
+                        triple_id,
+                        "The configured evidence provider does not support "
+                        "the supplied QID fields.",
+                        evidence_status="API_ERROR",
+                    )
+                assessment = verify_with_qids(
+                    *claim,
+                    subject_qid=subject_qid,
+                    object_qid=object_qid,
+                )
+            else:
+                assessment = self.client.verify_claim(*claim)
             return FactualVerificationResult(
                 triple_id=triple_id,
                 verdict=assessment.verdict,
@@ -649,12 +1008,28 @@ class FactualVerificationAgent:
                 evidence=assessment.evidence,
                 explanation=assessment.explanation,
                 evidence_source=assessment.evidence_source,
+                evidence_status=(
+                    assessment.evidence_status
+                    or (
+                    "OK"
+                        if assessment.verdict
+                        in ("FACTUALLY_CORRECT", "FACTUALLY_INCORRECT")
+                    else "INSUFFICIENT_EVIDENCE"
+                    )
+                ),
             )
         except Exception as exc:
+            evidence_status = (
+                "RATE_LIMITED"
+                if isinstance(exc, HTTPError) and exc.code == 429
+                else "API_ERROR"
+            )
             return self._insufficient(
                 triple_id,
                 f"External factual verification failed "
-                f"({type(exc).__name__}); no verified evidence was returned.",
+                f"({type(exc).__name__}: {str(exc)[:200]}); "
+                "no verified evidence was returned.",
+                evidence_status=evidence_status,
             )
 
     def run_batch(
@@ -678,7 +1053,16 @@ class FactualVerificationAgent:
             value = triple.get(field)
             if not isinstance(value, str) or not value.strip():
                 return f"'{field}' must be a non-empty string."
+        for field in ("subject_qid", "object_qid"):
+            value = triple.get(field)
+            if value is not None and not isinstance(value, str):
+                return f"'{field}' must be a string when provided."
         return ""
+
+    @staticmethod
+    def _optional_qid(triple: Mapping[str, Any], field: str) -> Optional[str]:
+        value = triple.get(field)
+        return value.strip() if isinstance(value, str) and value.strip() else None
 
     @staticmethod
     def _get_triple_id(triple: object) -> str:
@@ -690,7 +1074,10 @@ class FactualVerificationAgent:
 
     @staticmethod
     def _insufficient(
-        triple_id: str, explanation: str
+        triple_id: str,
+        explanation: str,
+        *,
+        evidence_status: str = "INSUFFICIENT_EVIDENCE",
     ) -> FactualVerificationResult:
         return FactualVerificationResult(
             triple_id=triple_id,
@@ -699,6 +1086,7 @@ class FactualVerificationAgent:
             evidence="",
             explanation=explanation,
             evidence_source="",
+            evidence_status=evidence_status,
         )
 
     def _save_batch(

@@ -18,6 +18,24 @@ The agent returns one of:
 | `FACTUALLY_INCORRECT` | A single, unqualified value for a configured exclusive relation conflicts with the triple. |
 | `INSUFFICIENT_EVIDENCE` | The claim is unsupported by retrieved data, ambiguous, unavailable, or outside the supported relation mappings. |
 
+The verdict vocabulary and existing result fields are unchanged. Results may
+also include the optional `evidence_status` field, which separates the reason
+for an inconclusive verdict from the verdict itself:
+
+| Status | Meaning |
+|---|---|
+| `OK` | Wikidata evidence supports a factual verdict. |
+| `INSUFFICIENT_EVIDENCE` | The lookup succeeded, but the available statements do not justify a factual conclusion. |
+| `UNSUPPORTED_RELATION` | No property mapping is configured for the relation. |
+| `AMBIGUOUS_ENTITY` | Multiple plausible entities could not be safely distinguished. |
+| `API_ERROR` | A network, response, or provider error prevented verification. |
+| `RATE_LIMITED` | Wikidata returned HTTP 429 and the bounded retry policy stopped. |
+| `INVALID_INPUT` | The triple or an optional QID field is malformed. |
+
+Statuses other than `OK` accompany `INSUFFICIENT_EVIDENCE`; API failures are
+never converted to `FACTUALLY_INCORRECT`. Legacy result instances without a
+status continue to omit `evidence_status` when serialized.
+
 ## Evidence provider
 
 The default provider queries the free, public Wikidata MediaWiki API using
@@ -32,18 +50,30 @@ Configured relation mappings are:
 | `Capital`, `Capital city` | P36 — capital | Single unqualified mismatch may be incorrect |
 | `Currency` | P38 — currency | Non-exclusive; mismatches are inconclusive |
 | `Continent` | P30 — continent | Non-exclusive; mismatches are inconclusive |
+| `Largest city` | P13574 — most populous urban area | Positive statement matches can be verified; mismatches remain inconclusive |
 | `Official language` | P37 — official language | Non-exclusive; mismatches are inconclusive |
 | `Country` | P17 — country | Non-exclusive; mismatches are inconclusive |
 | `Head of government` | P6 — head of government | Non-exclusive; mismatches are inconclusive |
 
-P6 does **not** mean every kind of leader or head of state. The generic
-relation `Leader` is deliberately unsupported. Relations used by this pilot
-that are also unsupported include `Largest city`, `Most popular food`, and
-`Friendliest city`; they return `INSUFFICIENT_EVIDENCE` without an API lookup.
-Other unsupported relations are handled the same way. Exact English entity
-labels are required; multiple or missing matches are inconclusive. A
-mismatching value is called incorrect only for an unqualified single value
-of a configured exclusive relation.
+These mappings correspond to the [Wikidata definitions for P36](https://www.wikidata.org/wiki/Property:P36),
+[P38](https://www.wikidata.org/wiki/Property:P38),
+[P30](https://www.wikidata.org/wiki/Property:P30), and
+[P13574](https://www.wikidata.org/wiki/Property:P13574). P13574 describes the
+city or town with the largest population in an area and lists “largest city”
+as an alias. The selected city can depend on the area's population definition
+and data coverage, so a mismatch is not treated as false. `Most popular food`
+and `Friendliest city` have no configured objective property and are not
+guessed. P6 does **not** mean every kind of leader or head of state; the
+generic relation `Leader` is deliberately unsupported. Other unmapped
+relations also return `INSUFFICIENT_EVIDENCE` without an API lookup.
+
+Entity resolution prefers optional `subject_qid` and `object_qid` fields when
+provided. The QIDs must be valid Wikidata item IDs; each supplied item is
+checked against the corresponding English label or alias and the expected
+entity type before its statements are used. A QID/label mismatch is
+inconclusive, not a factual contradiction. If no QID is supplied, exact
+English labels take precedence over alias-only matches; multiple or missing
+matches are inconclusive.
 
 Entity resolution also checks Wikidata P31 (instance of) statements and
 traverses P279 (subclass of) statements to validate candidate types. Exact
@@ -65,7 +95,8 @@ evidence without network access.
   "confidence": 0.9,
   "evidence": "Wikidata item Q... lists item Q... for the capital property (P36).",
   "explanation": "The retrieved Wikidata statement directly matches the claim.",
-  "evidence_source": "https://www.wikidata.org/wiki/Q..."
+  "evidence_source": "https://www.wikidata.org/wiki/Q...",
+  "evidence_status": "OK"
 }
 ```
 
@@ -88,7 +119,9 @@ print(results[0].to_dict())
 
 For a single triple, call `agent.verify(triple)`. The factual agent only uses
 `triple_id`, `subject`, `relation`, and `object`; source-document fields are
-not required.
+not required. `subject_qid` and `object_qid` are optional additional fields.
+The output remains a dictionary with the established fields, plus the
+optional `evidence_status`.
 
 ## Testing
 
@@ -100,17 +133,17 @@ live API.
 
 - Wikidata is a community-maintained knowledge base; the agent does not
   independently corroborate statements against multiple sources.
-- Only the configured relation properties and exact English entity labels
-  are currently supported.
-- `Largest city` is not currently mapped: the Wikidata property and entity
-  resolution needed to define this claim consistently are not implemented.
+- Only the configured relation properties and resolved English entities are
+  assessed. `Largest city` uses P13574, whose values may reflect different
+  urban-area boundaries or population coverage.
 - Wikidata omissions, ambiguous entity names, qualifiers, and multiple
   plausible values result in insufficient evidence rather than a false
   verdict.
 - Confidence values are conservative implementation scores, not calibrated
   probabilities or measured accuracy.
 - Live API availability, coverage, and freshness are outside the agent's
-  control. No research-quality accuracy claim follows from the pilot tests.
+  control. Offline tests do not establish live API availability or
+  research-quality accuracy.
 
 ## Orchestrator integration
 
