@@ -1,0 +1,642 @@
+[
+    {
+        "triple_id": "T0101",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Pakistan'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0102",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Pakistan'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0103",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Largest city' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0104",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Pakistan'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0105",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Pakistan'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0106",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Pakistan'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0107",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Most popular food' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0108",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Friendliest city' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0201",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'India'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0202",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'India'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0203",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Largest city' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0204",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'India'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0205",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'India'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0206",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'India'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0207",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Most popular food' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0208",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Friendliest city' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0301",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'China'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0302",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'China'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0303",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Largest city' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0304",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'China'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0305",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'China'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0306",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'China'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0307",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Most popular food' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0308",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Friendliest city' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0401",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Japan'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0402",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Japan'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0403",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Largest city' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0404",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Japan'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0405",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Japan'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0406",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Japan'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0407",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Most popular food' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0408",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Friendliest city' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0501",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'France'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0502",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'France'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0503",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Largest city' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0504",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'France'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0505",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'France'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0506",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'France'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0507",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Most popular food' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0508",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Friendliest city' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0601",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Germany'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0602",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Germany'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0603",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Largest city' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0604",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Germany'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0605",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Germany'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0606",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Germany'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0607",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Most popular food' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0608",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Friendliest city' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0701",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Italy'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0702",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Italy'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0703",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Largest city' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0704",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Italy'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0705",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Italy'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0706",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Italy'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0707",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Most popular food' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0708",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Friendliest city' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0801",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Canada'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0802",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Canada'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0803",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Largest city' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0804",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Canada'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0805",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Canada'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0806",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Canada'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0807",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Most popular food' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0808",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Friendliest city' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0901",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Australia'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0902",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Australia'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0903",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Largest city' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0904",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Australia'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0905",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Australia'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0906",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Australia'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0907",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Most popular food' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T0908",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Friendliest city' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T1001",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Brazil'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T1002",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Brazil'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T1003",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Largest city' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T1004",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Brazil'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T1005",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Brazil'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T1006",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Brazil'; the entity is ambiguous.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T1007",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Most popular food' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": ""
+    },
+    {
+        "triple_id": "T1008",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Friendliest city' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": ""
+    }
+]

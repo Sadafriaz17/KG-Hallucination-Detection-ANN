@@ -1,0 +1,19 @@
+{
+    "accuracy": 0.375,
+    "precision_macro": 0.3214285714285714,
+    "recall_macro": 0.375,
+    "f1_macro": 0.2777777777777778,
+    "test_samples": 16,
+    "test_source_documents": 2,
+    "voting_rules": {
+        "agent1_supported": "SOURCE_SUPPORTED",
+        "agent1_contradicted": "INSUFFICIENT_EVIDENCE",
+        "agent1_not_mentioned": "ABSTAIN",
+        "agent2_factually_correct": "SOURCE_SUPPORTED if Agent 1 supports it; otherwise TRUE_BUT_SOURCE_UNSUPPORTED",
+        "agent2_factually_incorrect": "FACTUALLY_INCORRECT",
+        "agent2_insufficient": "ABSTAIN",
+        "agent3_conflict": "INSUFFICIENT_EVIDENCE",
+        "agent3_consistent": "ABSTAIN",
+        "agent3_uncertain": "ABSTAIN"
+    }
+}

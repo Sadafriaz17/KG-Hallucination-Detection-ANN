@@ -1,0 +1,36 @@
+{
+    "accuracy": 0.9375,
+    "precision_macro": 0.9375,
+    "recall_macro": 0.95,
+    "f1_macro": 0.9365079365079365,
+    "best_epoch": 119,
+    "best_validation_loss": 0.025769267231225967,
+    "training_samples": 48,
+    "validation_samples": 16,
+    "testing_samples": 16,
+    "feature_columns": [
+        "agent1_supported",
+        "agent1_contradicted",
+        "agent1_not_mentioned",
+        "agent1_confidence",
+        "agent1_evidence_present",
+        "agent1_error",
+        "agent2_factually_correct",
+        "agent2_factually_incorrect",
+        "agent2_insufficient_evidence",
+        "agent2_confidence",
+        "agent2_evidence_present",
+        "agent2_error",
+        "agent3_consistent",
+        "agent3_conflict",
+        "agent3_uncertain",
+        "agent3_confidence",
+        "agent3_conflict_score"
+    ],
+    "classes": [
+        "FACTUALLY_INCORRECT",
+        "INSUFFICIENT_EVIDENCE",
+        "SOURCE_SUPPORTED",
+        "TRUE_BUT_SOURCE_UNSUPPORTED"
+    ]
+}

@@ -1,0 +1,642 @@
+[
+    {
+        "triple_id": "T0101",
+        "verdict": "SUPPORTED",
+        "confidence": 0.95,
+        "evidence": "The capital city of Pakistan is Islamabad.",
+        "explanation": "The source document explicitly states 'The capital city of Pakistan is Islamabad.', which confirms the triple's claim that 'Pakistan' has 'Capital' = 'Islamabad'.",
+        "source_document_id": "source_01"
+    },
+    {
+        "triple_id": "T0102",
+        "verdict": "SUPPORTED",
+        "confidence": 0.95,
+        "evidence": "The currency used in Pakistan is the Pakistani rupee.",
+        "explanation": "The source document explicitly states 'The currency used in Pakistan is the Pakistani rupee.', which confirms the triple's claim that 'Pakistan' has 'Currency' = 'Pakistani rupee'.",
+        "source_document_id": "source_01"
+    },
+    {
+        "triple_id": "T0103",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'Pakistan' in relation to 'Largest city'. The claim cannot be verified from this source.",
+        "source_document_id": "source_01"
+    },
+    {
+        "triple_id": "T0104",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'Pakistan' in relation to 'Continent'. The claim cannot be verified from this source.",
+        "source_document_id": "source_01"
+    },
+    {
+        "triple_id": "T0105",
+        "verdict": "CONTRADICTED",
+        "confidence": 0.9,
+        "evidence": "The capital city of Pakistan is Islamabad.",
+        "explanation": "The source document states an alternative value for 'Pakistan' and 'Capital' in: \"The capital city of Pakistan is Islamabad.\".",
+        "source_document_id": "source_01"
+    },
+    {
+        "triple_id": "T0106",
+        "verdict": "CONTRADICTED",
+        "confidence": 0.9,
+        "evidence": "The currency used in Pakistan is the Pakistani rupee.",
+        "explanation": "The source document states an alternative value for 'Pakistan' and 'Currency' in: \"The currency used in Pakistan is the Pakistani rupee.\".",
+        "source_document_id": "source_01"
+    },
+    {
+        "triple_id": "T0107",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'Pakistan' in relation to 'Most popular food'. The claim cannot be verified from this source.",
+        "source_document_id": "source_01"
+    },
+    {
+        "triple_id": "T0108",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'Pakistan' in relation to 'Friendliest city'. The claim cannot be verified from this source.",
+        "source_document_id": "source_01"
+    },
+    {
+        "triple_id": "T0201",
+        "verdict": "SUPPORTED",
+        "confidence": 0.95,
+        "evidence": "The capital city of India is New Delhi.",
+        "explanation": "The source document explicitly states 'The capital city of India is New Delhi.', which confirms the triple's claim that 'India' has 'Capital' = 'New Delhi'.",
+        "source_document_id": "source_02"
+    },
+    {
+        "triple_id": "T0202",
+        "verdict": "SUPPORTED",
+        "confidence": 0.95,
+        "evidence": "The currency used in India is the Indian rupee.",
+        "explanation": "The source document explicitly states 'The currency used in India is the Indian rupee.', which confirms the triple's claim that 'India' has 'Currency' = 'Indian rupee'.",
+        "source_document_id": "source_02"
+    },
+    {
+        "triple_id": "T0203",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'India' in relation to 'Largest city'. The claim cannot be verified from this source.",
+        "source_document_id": "source_02"
+    },
+    {
+        "triple_id": "T0204",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'India' in relation to 'Continent'. The claim cannot be verified from this source.",
+        "source_document_id": "source_02"
+    },
+    {
+        "triple_id": "T0205",
+        "verdict": "CONTRADICTED",
+        "confidence": 0.9,
+        "evidence": "The capital city of India is New Delhi.",
+        "explanation": "The source document states an alternative value for 'India' and 'Capital' in: \"The capital city of India is New Delhi.\".",
+        "source_document_id": "source_02"
+    },
+    {
+        "triple_id": "T0206",
+        "verdict": "CONTRADICTED",
+        "confidence": 0.9,
+        "evidence": "The currency used in India is the Indian rupee.",
+        "explanation": "The source document states an alternative value for 'India' and 'Currency' in: \"The currency used in India is the Indian rupee.\".",
+        "source_document_id": "source_02"
+    },
+    {
+        "triple_id": "T0207",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'India' in relation to 'Most popular food'. The claim cannot be verified from this source.",
+        "source_document_id": "source_02"
+    },
+    {
+        "triple_id": "T0208",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'India' in relation to 'Friendliest city'. The claim cannot be verified from this source.",
+        "source_document_id": "source_02"
+    },
+    {
+        "triple_id": "T0301",
+        "verdict": "SUPPORTED",
+        "confidence": 0.95,
+        "evidence": "The capital city of China is Beijing.",
+        "explanation": "The source document explicitly states 'The capital city of China is Beijing.', which confirms the triple's claim that 'China' has 'Capital' = 'Beijing'.",
+        "source_document_id": "source_03"
+    },
+    {
+        "triple_id": "T0302",
+        "verdict": "SUPPORTED",
+        "confidence": 0.95,
+        "evidence": "The currency used in China is the renminbi.",
+        "explanation": "The source document explicitly states 'The currency used in China is the renminbi.', which confirms the triple's claim that 'China' has 'Currency' = 'renminbi'.",
+        "source_document_id": "source_03"
+    },
+    {
+        "triple_id": "T0303",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'China' in relation to 'Largest city'. The claim cannot be verified from this source.",
+        "source_document_id": "source_03"
+    },
+    {
+        "triple_id": "T0304",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'China' in relation to 'Continent'. The claim cannot be verified from this source.",
+        "source_document_id": "source_03"
+    },
+    {
+        "triple_id": "T0305",
+        "verdict": "CONTRADICTED",
+        "confidence": 0.9,
+        "evidence": "The capital city of China is Beijing.",
+        "explanation": "The source document states an alternative value for 'China' and 'Capital' in: \"The capital city of China is Beijing.\".",
+        "source_document_id": "source_03"
+    },
+    {
+        "triple_id": "T0306",
+        "verdict": "CONTRADICTED",
+        "confidence": 0.9,
+        "evidence": "The currency used in China is the renminbi.",
+        "explanation": "The source document states an alternative value for 'China' and 'Currency' in: \"The currency used in China is the renminbi.\".",
+        "source_document_id": "source_03"
+    },
+    {
+        "triple_id": "T0307",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'China' in relation to 'Most popular food'. The claim cannot be verified from this source.",
+        "source_document_id": "source_03"
+    },
+    {
+        "triple_id": "T0308",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'China' in relation to 'Friendliest city'. The claim cannot be verified from this source.",
+        "source_document_id": "source_03"
+    },
+    {
+        "triple_id": "T0401",
+        "verdict": "SUPPORTED",
+        "confidence": 0.95,
+        "evidence": "The capital city of Japan is Tokyo.",
+        "explanation": "The source document explicitly states 'The capital city of Japan is Tokyo.', which confirms the triple's claim that 'Japan' has 'Capital' = 'Tokyo'.",
+        "source_document_id": "source_04"
+    },
+    {
+        "triple_id": "T0402",
+        "verdict": "SUPPORTED",
+        "confidence": 0.95,
+        "evidence": "The currency used in Japan is the Japanese yen.",
+        "explanation": "The source document explicitly states 'The currency used in Japan is the Japanese yen.', which confirms the triple's claim that 'Japan' has 'Currency' = 'Japanese yen'.",
+        "source_document_id": "source_04"
+    },
+    {
+        "triple_id": "T0403",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'Japan' in relation to 'Largest city'. The claim cannot be verified from this source.",
+        "source_document_id": "source_04"
+    },
+    {
+        "triple_id": "T0404",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'Japan' in relation to 'Continent'. The claim cannot be verified from this source.",
+        "source_document_id": "source_04"
+    },
+    {
+        "triple_id": "T0405",
+        "verdict": "CONTRADICTED",
+        "confidence": 0.9,
+        "evidence": "The capital city of Japan is Tokyo.",
+        "explanation": "The source document states an alternative value for 'Japan' and 'Capital' in: \"The capital city of Japan is Tokyo.\".",
+        "source_document_id": "source_04"
+    },
+    {
+        "triple_id": "T0406",
+        "verdict": "CONTRADICTED",
+        "confidence": 0.9,
+        "evidence": "The currency used in Japan is the Japanese yen.",
+        "explanation": "The source document states an alternative value for 'Japan' and 'Currency' in: \"The currency used in Japan is the Japanese yen.\".",
+        "source_document_id": "source_04"
+    },
+    {
+        "triple_id": "T0407",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'Japan' in relation to 'Most popular food'. The claim cannot be verified from this source.",
+        "source_document_id": "source_04"
+    },
+    {
+        "triple_id": "T0408",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'Japan' in relation to 'Friendliest city'. The claim cannot be verified from this source.",
+        "source_document_id": "source_04"
+    },
+    {
+        "triple_id": "T0501",
+        "verdict": "SUPPORTED",
+        "confidence": 0.95,
+        "evidence": "The capital city of France is Paris.",
+        "explanation": "The source document explicitly states 'The capital city of France is Paris.', which confirms the triple's claim that 'France' has 'Capital' = 'Paris'.",
+        "source_document_id": "source_05"
+    },
+    {
+        "triple_id": "T0502",
+        "verdict": "SUPPORTED",
+        "confidence": 0.95,
+        "evidence": "The currency used in France is the euro.",
+        "explanation": "The source document explicitly states 'The currency used in France is the euro.', which confirms the triple's claim that 'France' has 'Currency' = 'euro'.",
+        "source_document_id": "source_05"
+    },
+    {
+        "triple_id": "T0503",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'France' in relation to 'Largest city'. The claim cannot be verified from this source.",
+        "source_document_id": "source_05"
+    },
+    {
+        "triple_id": "T0504",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'France' in relation to 'Continent'. The claim cannot be verified from this source.",
+        "source_document_id": "source_05"
+    },
+    {
+        "triple_id": "T0505",
+        "verdict": "CONTRADICTED",
+        "confidence": 0.9,
+        "evidence": "The capital city of France is Paris.",
+        "explanation": "The source document states an alternative value for 'France' and 'Capital' in: \"The capital city of France is Paris.\".",
+        "source_document_id": "source_05"
+    },
+    {
+        "triple_id": "T0506",
+        "verdict": "CONTRADICTED",
+        "confidence": 0.9,
+        "evidence": "The currency used in France is the euro.",
+        "explanation": "The source document states an alternative value for 'France' and 'Currency' in: \"The currency used in France is the euro.\".",
+        "source_document_id": "source_05"
+    },
+    {
+        "triple_id": "T0507",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'France' in relation to 'Most popular food'. The claim cannot be verified from this source.",
+        "source_document_id": "source_05"
+    },
+    {
+        "triple_id": "T0508",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'France' in relation to 'Friendliest city'. The claim cannot be verified from this source.",
+        "source_document_id": "source_05"
+    },
+    {
+        "triple_id": "T0601",
+        "verdict": "SUPPORTED",
+        "confidence": 0.95,
+        "evidence": "The capital city of Germany is Berlin.",
+        "explanation": "The source document explicitly states 'The capital city of Germany is Berlin.', which confirms the triple's claim that 'Germany' has 'Capital' = 'Berlin'.",
+        "source_document_id": "source_06"
+    },
+    {
+        "triple_id": "T0602",
+        "verdict": "SUPPORTED",
+        "confidence": 0.95,
+        "evidence": "The currency used in Germany is the euro.",
+        "explanation": "The source document explicitly states 'The currency used in Germany is the euro.', which confirms the triple's claim that 'Germany' has 'Currency' = 'euro'.",
+        "source_document_id": "source_06"
+    },
+    {
+        "triple_id": "T0603",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'Germany' in relation to 'Largest city'. The claim cannot be verified from this source.",
+        "source_document_id": "source_06"
+    },
+    {
+        "triple_id": "T0604",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'Germany' in relation to 'Continent'. The claim cannot be verified from this source.",
+        "source_document_id": "source_06"
+    },
+    {
+        "triple_id": "T0605",
+        "verdict": "CONTRADICTED",
+        "confidence": 0.9,
+        "evidence": "The capital city of Germany is Berlin.",
+        "explanation": "The source document states an alternative value for 'Germany' and 'Capital' in: \"The capital city of Germany is Berlin.\".",
+        "source_document_id": "source_06"
+    },
+    {
+        "triple_id": "T0606",
+        "verdict": "CONTRADICTED",
+        "confidence": 0.9,
+        "evidence": "The currency used in Germany is the euro.",
+        "explanation": "The source document states an alternative value for 'Germany' and 'Currency' in: \"The currency used in Germany is the euro.\".",
+        "source_document_id": "source_06"
+    },
+    {
+        "triple_id": "T0607",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'Germany' in relation to 'Most popular food'. The claim cannot be verified from this source.",
+        "source_document_id": "source_06"
+    },
+    {
+        "triple_id": "T0608",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'Germany' in relation to 'Friendliest city'. The claim cannot be verified from this source.",
+        "source_document_id": "source_06"
+    },
+    {
+        "triple_id": "T0701",
+        "verdict": "SUPPORTED",
+        "confidence": 0.95,
+        "evidence": "The capital city of Italy is Rome.",
+        "explanation": "The source document explicitly states 'The capital city of Italy is Rome.', which confirms the triple's claim that 'Italy' has 'Capital' = 'Rome'.",
+        "source_document_id": "source_07"
+    },
+    {
+        "triple_id": "T0702",
+        "verdict": "SUPPORTED",
+        "confidence": 0.95,
+        "evidence": "The currency used in Italy is the euro.",
+        "explanation": "The source document explicitly states 'The currency used in Italy is the euro.', which confirms the triple's claim that 'Italy' has 'Currency' = 'euro'.",
+        "source_document_id": "source_07"
+    },
+    {
+        "triple_id": "T0703",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'Italy' in relation to 'Largest city'. The claim cannot be verified from this source.",
+        "source_document_id": "source_07"
+    },
+    {
+        "triple_id": "T0704",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'Italy' in relation to 'Continent'. The claim cannot be verified from this source.",
+        "source_document_id": "source_07"
+    },
+    {
+        "triple_id": "T0705",
+        "verdict": "CONTRADICTED",
+        "confidence": 0.9,
+        "evidence": "The capital city of Italy is Rome.",
+        "explanation": "The source document states an alternative value for 'Italy' and 'Capital' in: \"The capital city of Italy is Rome.\".",
+        "source_document_id": "source_07"
+    },
+    {
+        "triple_id": "T0706",
+        "verdict": "CONTRADICTED",
+        "confidence": 0.9,
+        "evidence": "The currency used in Italy is the euro.",
+        "explanation": "The source document states an alternative value for 'Italy' and 'Currency' in: \"The currency used in Italy is the euro.\".",
+        "source_document_id": "source_07"
+    },
+    {
+        "triple_id": "T0707",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'Italy' in relation to 'Most popular food'. The claim cannot be verified from this source.",
+        "source_document_id": "source_07"
+    },
+    {
+        "triple_id": "T0708",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'Italy' in relation to 'Friendliest city'. The claim cannot be verified from this source.",
+        "source_document_id": "source_07"
+    },
+    {
+        "triple_id": "T0801",
+        "verdict": "SUPPORTED",
+        "confidence": 0.95,
+        "evidence": "The capital city of Canada is Ottawa.",
+        "explanation": "The source document explicitly states 'The capital city of Canada is Ottawa.', which confirms the triple's claim that 'Canada' has 'Capital' = 'Ottawa'.",
+        "source_document_id": "source_08"
+    },
+    {
+        "triple_id": "T0802",
+        "verdict": "SUPPORTED",
+        "confidence": 0.95,
+        "evidence": "The currency used in Canada is the Canadian dollar.",
+        "explanation": "The source document explicitly states 'The currency used in Canada is the Canadian dollar.', which confirms the triple's claim that 'Canada' has 'Currency' = 'Canadian dollar'.",
+        "source_document_id": "source_08"
+    },
+    {
+        "triple_id": "T0803",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'Canada' in relation to 'Largest city'. The claim cannot be verified from this source.",
+        "source_document_id": "source_08"
+    },
+    {
+        "triple_id": "T0804",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'Canada' in relation to 'Continent'. The claim cannot be verified from this source.",
+        "source_document_id": "source_08"
+    },
+    {
+        "triple_id": "T0805",
+        "verdict": "CONTRADICTED",
+        "confidence": 0.9,
+        "evidence": "The capital city of Canada is Ottawa.",
+        "explanation": "The source document states an alternative value for 'Canada' and 'Capital' in: \"The capital city of Canada is Ottawa.\".",
+        "source_document_id": "source_08"
+    },
+    {
+        "triple_id": "T0806",
+        "verdict": "CONTRADICTED",
+        "confidence": 0.9,
+        "evidence": "The currency used in Canada is the Canadian dollar.",
+        "explanation": "The source document states an alternative value for 'Canada' and 'Currency' in: \"The currency used in Canada is the Canadian dollar.\".",
+        "source_document_id": "source_08"
+    },
+    {
+        "triple_id": "T0807",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'Canada' in relation to 'Most popular food'. The claim cannot be verified from this source.",
+        "source_document_id": "source_08"
+    },
+    {
+        "triple_id": "T0808",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'Canada' in relation to 'Friendliest city'. The claim cannot be verified from this source.",
+        "source_document_id": "source_08"
+    },
+    {
+        "triple_id": "T0901",
+        "verdict": "SUPPORTED",
+        "confidence": 0.95,
+        "evidence": "The capital city of Australia is Canberra.",
+        "explanation": "The source document explicitly states 'The capital city of Australia is Canberra.', which confirms the triple's claim that 'Australia' has 'Capital' = 'Canberra'.",
+        "source_document_id": "source_09"
+    },
+    {
+        "triple_id": "T0902",
+        "verdict": "SUPPORTED",
+        "confidence": 0.95,
+        "evidence": "The currency used in Australia is the Australian dollar.",
+        "explanation": "The source document explicitly states 'The currency used in Australia is the Australian dollar.', which confirms the triple's claim that 'Australia' has 'Currency' = 'Australian dollar'.",
+        "source_document_id": "source_09"
+    },
+    {
+        "triple_id": "T0903",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'Australia' in relation to 'Largest city'. The claim cannot be verified from this source.",
+        "source_document_id": "source_09"
+    },
+    {
+        "triple_id": "T0904",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'Australia' in relation to 'Continent'. The claim cannot be verified from this source.",
+        "source_document_id": "source_09"
+    },
+    {
+        "triple_id": "T0905",
+        "verdict": "CONTRADICTED",
+        "confidence": 0.9,
+        "evidence": "The capital city of Australia is Canberra.",
+        "explanation": "The source document states an alternative value for 'Australia' and 'Capital' in: \"The capital city of Australia is Canberra.\".",
+        "source_document_id": "source_09"
+    },
+    {
+        "triple_id": "T0906",
+        "verdict": "CONTRADICTED",
+        "confidence": 0.9,
+        "evidence": "The currency used in Australia is the Australian dollar.",
+        "explanation": "The source document states an alternative value for 'Australia' and 'Currency' in: \"The currency used in Australia is the Australian dollar.\".",
+        "source_document_id": "source_09"
+    },
+    {
+        "triple_id": "T0907",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'Australia' in relation to 'Most popular food'. The claim cannot be verified from this source.",
+        "source_document_id": "source_09"
+    },
+    {
+        "triple_id": "T0908",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'Australia' in relation to 'Friendliest city'. The claim cannot be verified from this source.",
+        "source_document_id": "source_09"
+    },
+    {
+        "triple_id": "T1001",
+        "verdict": "SUPPORTED",
+        "confidence": 0.95,
+        "evidence": "The capital city of Brazil is Brasília.",
+        "explanation": "The source document explicitly states 'The capital city of Brazil is Brasília.', which confirms the triple's claim that 'Brazil' has 'Capital' = 'Brasília'.",
+        "source_document_id": "source_10"
+    },
+    {
+        "triple_id": "T1002",
+        "verdict": "SUPPORTED",
+        "confidence": 0.95,
+        "evidence": "The currency used in Brazil is the Brazilian real.",
+        "explanation": "The source document explicitly states 'The currency used in Brazil is the Brazilian real.', which confirms the triple's claim that 'Brazil' has 'Currency' = 'Brazilian real'.",
+        "source_document_id": "source_10"
+    },
+    {
+        "triple_id": "T1003",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'Brazil' in relation to 'Largest city'. The claim cannot be verified from this source.",
+        "source_document_id": "source_10"
+    },
+    {
+        "triple_id": "T1004",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'Brazil' in relation to 'Continent'. The claim cannot be verified from this source.",
+        "source_document_id": "source_10"
+    },
+    {
+        "triple_id": "T1005",
+        "verdict": "CONTRADICTED",
+        "confidence": 0.9,
+        "evidence": "The capital city of Brazil is Brasília.",
+        "explanation": "The source document states an alternative value for 'Brazil' and 'Capital' in: \"The capital city of Brazil is Brasília.\".",
+        "source_document_id": "source_10"
+    },
+    {
+        "triple_id": "T1006",
+        "verdict": "CONTRADICTED",
+        "confidence": 0.9,
+        "evidence": "The currency used in Brazil is the Brazilian real.",
+        "explanation": "The source document states an alternative value for 'Brazil' and 'Currency' in: \"The currency used in Brazil is the Brazilian real.\".",
+        "source_document_id": "source_10"
+    },
+    {
+        "triple_id": "T1007",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'Brazil' in relation to 'Most popular food'. The claim cannot be verified from this source.",
+        "source_document_id": "source_10"
+    },
+    {
+        "triple_id": "T1008",
+        "verdict": "NOT_MENTIONED",
+        "confidence": 0.8,
+        "evidence": "",
+        "explanation": "No sentences in the source document discuss 'Brazil' in relation to 'Friendliest city'. The claim cannot be verified from this source.",
+        "source_document_id": "source_10"
+    }
+]
