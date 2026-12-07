@@ -8,11 +8,14 @@ unambiguously or supported by retrieved statements remain inconclusive.
 
 from __future__ import annotations
 
+import gzip
 import json
 import math
 import os
+import random
 import re
 import time
+import zlib
 from collections.abc import Mapping, Sequence
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
@@ -144,13 +147,54 @@ class WikidataClient:
     CONTINENT_TYPE_IDS = {"Q5107"}    # continent
     LANGUAGE_TYPE_IDS = {"Q34770"}    # language
     PERSON_TYPE_IDS = {"Q5"}          # human
+    NON_TARGET_TYPE_IDS = {
+        "Q4167410",   # Wikimedia disambiguation page
+        "Q101352",    # family name
+        "Q202444",    # given name
+        "Q12308941",  # male given name
+        "Q11879590",  # female given name
+        "Q3409032",   # unisex given name
+        "Q386724",    # work
+        "Q17537576",  # creative work
+        "Q3305213",   # painting
+        "Q482994",    # album
+        "Q7366",      # song
+        "Q105543609", # musical work/composition
+        "Q11424",     # film
+        "Q7725634",   # literary work
+        "Q571",       # book
+        "Q5633421",   # scientific journal
+        "Q41298",     # magazine
+        "Q732577",    # publication
+        "Q7889",      # video game
+        "Q5398426",   # television series
+        "Q16521",     # taxon
+        "Q11446",     # ship
+        "Q43229",     # organization
+        "Q4830453",   # business
+        "Q215380",    # musical group
+        "Q12973014",  # sports team
+        "Q4438121",   # sports organization
+    }
+
+    DEFAULT_USER_AGENT = (
+        "KG-Hallucination-Detection-ANN/1.0 "
+        "(https://github.com/KG-Hallucination-Detection-ANN; "
+        "research-contact@example.org)"
+    )
+    RESTRICTIVE_QUALIFIER_IDS = frozenset({"P582", "P585"})
+    MAX_BATCH_ENTITY_IDS = 50
 
     def __init__(
         self,
         timeout: float = 10.0,
         *,
         max_retries: int = 2,
-        max_retry_delay: float = 10.0,
+        max_retry_delay: float = 60.0,
+        min_request_interval: float = 0.2,
+        cache_ttl: Optional[float] = 3600.0,
+        circuit_breaker_cooldown: float = 60.0,
+        maxlag: Optional[int] = 5,
     ) -> None:
         if timeout <= 0:
             raise ValueError("timeout must be greater than zero.")
@@ -158,17 +202,41 @@ class WikidataClient:
             raise ValueError("max_retries cannot be negative.")
         if max_retry_delay < 0:
             raise ValueError("max_retry_delay cannot be negative.")
+        if min_request_interval < 0:
+            raise ValueError("min_request_interval cannot be negative.")
+        if cache_ttl is not None and cache_ttl < 0:
+            raise ValueError("cache_ttl cannot be negative.")
+        if circuit_breaker_cooldown < 0:
+            raise ValueError("circuit_breaker_cooldown cannot be negative.")
+        if maxlag is not None and maxlag < 0:
+            raise ValueError("maxlag cannot be negative.")
         self.timeout = timeout
         self.max_retries = max_retries
         self.max_retry_delay = max_retry_delay
+        self.min_request_interval = min_request_interval
+        self.cache_ttl = cache_ttl
+        self.circuit_breaker_cooldown = circuit_breaker_cooldown
+        self.maxlag = maxlag
         load_dotenv(Config.DATASET_DIR.parent / ".env")
         self.user_agent = os.getenv(
             Config.WIKIDATA_USER_AGENT_ENV,
-            "KG-Hallucination-Detection-ANN/1.0",
+            self.DEFAULT_USER_AGENT,
         )
-        self._search_cache: dict[str, list[dict[str, Any]]] = {}
-        self._entity_cache: dict[str, dict[str, Any]] = {}
+        self._search_cache: dict[str, tuple[float, list[dict[str, Any]]]] = {}
+        self._entity_cache: dict[str, tuple[float, dict[str, Any]]] = {}
         self._rate_limit_error: Optional[HTTPError] = None
+        self._circuit_open_until: Optional[float] = None
+        self._last_request_at: Optional[float] = None
+        self.stats: dict[str, int] = {
+            "http_requests": 0,
+            "http_200": 0,
+            "http_429": 0,
+            "http_503": 0,
+            "http_other_errors": 0,
+            "retries": 0,
+            "cache_hits": 0,
+            "cache_misses": 0,
+        }
 
     def verify_claim(
         self, subject: str, relation: str, object_value: str
@@ -294,7 +362,7 @@ class WikidataClient:
             if target == object_id
         ]
         if matching_statements and any(
-            not statement.get("qualifiers")
+            not self._has_restrictive_qualifiers(statement)
             for statement in matching_statements
         ):
             matched_context = "; ".join(
@@ -476,6 +544,10 @@ class WikidataClient:
         compatible: list[dict[str, Any]] = []
         unknown: list[dict[str, Any]] = []
         incompatible: list[dict[str, Any]] = []
+        try:
+            self._get_entities([candidate["id"] for candidate in matches])
+        except (KeyError, TypeError, ValueError):
+            pass
         for candidate in matches:
             status = self._candidate_type_status(
                 candidate["id"], relation, role
@@ -632,20 +704,19 @@ class WikidataClient:
             }
             if direct_classes.intersection(expected):
                 return "COMPATIBLE"
-            if direct_classes.intersection(
-                self._incompatible_type_ids(relation, role)
-            ):
+            incompatible_ids = self._incompatible_type_ids(relation, role)
+            if direct_classes.intersection(incompatible_ids):
                 return "INCOMPATIBLE"
             classes, complete = self._collect_instance_and_subclass_ids(
-                entity_id
+                entity_id,
+                expected_ids=expected,
+                incompatible_ids=incompatible_ids,
             )
         except (KeyError, TypeError, ValueError):
             return "UNKNOWN"
         if classes.intersection(expected):
             return "COMPATIBLE"
-        if classes.intersection(
-            self._incompatible_type_ids(relation, role)
-        ):
+        if classes.intersection(incompatible_ids):
             return "INCOMPATIBLE"
         if complete:
             return "INCOMPATIBLE"
@@ -662,6 +733,7 @@ class WikidataClient:
             set(self.CONTINENT_TYPE_IDS),
             set(self.LANGUAGE_TYPE_IDS),
             set(self.PERSON_TYPE_IDS),
+            set(self.NON_TARGET_TYPE_IDS),
         )
         return set().union(*type_groups).difference(expected)
 
@@ -692,9 +764,13 @@ class WikidataClient:
         return set()
 
     def _collect_instance_and_subclass_ids(
-        self, entity_id: str
+        self,
+        entity_id: str,
+        *,
+        expected_ids: Optional[set[str]] = None,
+        incompatible_ids: Optional[set[str]] = None,
     ) -> tuple[set[str], bool]:
-        """Collect P31 classes and P279 ancestors with bounded traversal."""
+        """Collect P31 classes and P279 ancestors with bounded batched traversal."""
         entity = self._get_entity(entity_id)
         claims = entity.get("claims")
         if not isinstance(claims, dict):
@@ -718,27 +794,40 @@ class WikidataClient:
         visited: set[str] = set()
         complete = True
         while pending:
-            class_id = pending.pop()
-            if class_id in visited:
-                continue
-            visited.add(class_id)
-            class_entity = self._get_entity(class_id)
-            class_claims = class_entity.get("claims")
-            if not isinstance(class_claims, dict):
-                complete = False
-                continue
-            for statement in class_claims.get("P279", []):
-                if not isinstance(statement, dict):
+            if expected_ids and result.intersection(expected_ids):
+                return result, complete
+            if incompatible_ids and result.intersection(incompatible_ids):
+                return result, complete
+
+            batch: list[str] = []
+            while pending and len(visited) + len(batch) < 25:
+                class_id = pending.pop(0)
+                if class_id not in visited and class_id not in batch:
+                    batch.append(class_id)
+
+            if not batch:
+                if pending and len(visited) >= 25:
+                    complete = False
+                break
+
+            fetched = self._get_entities(batch)
+            for class_id in batch:
+                visited.add(class_id)
+                class_entity = fetched[class_id]
+                class_claims = class_entity.get("claims")
+                if not isinstance(class_claims, dict):
                     complete = False
                     continue
-                target = self._statement_target_id(statement)
-                if target and target not in result:
-                    result.add(target)
-                    pending.append(target)
-                elif not target:
-                    complete = False
+                for statement in class_claims.get("P279", []):
+                    if not isinstance(statement, dict):
+                        complete = False
+                        continue
+                    target = self._statement_target_id(statement)
+                    if target and target not in result:
+                        result.add(target)
+                        pending.append(target)
+
             if len(visited) >= 25:
-                complete = not pending
                 break
         return result, complete
 
@@ -760,69 +849,173 @@ class WikidataClient:
         target_id = value.get("id")
         return target_id if isinstance(target_id, str) else None
 
+    def _get_cached(
+        self, cache: dict[str, tuple[float, Any]], key: str
+    ) -> Optional[Any]:
+        entry = cache.get(key)
+        if entry is None:
+            return None
+        ts, value = entry
+        if self.cache_ttl is not None and (time.monotonic() - ts) >= self.cache_ttl:
+            cache.pop(key, None)
+            return None
+        self.stats["cache_hits"] += 1
+        return value
+
+    def _set_cached(
+        self, cache: dict[str, tuple[float, Any]], key: str, value: Any
+    ) -> None:
+        cache[key] = (time.monotonic(), value)
+
     def _search_entities(self, label: str) -> list[dict[str, Any]]:
         cache_key = label.casefold()
-        if cache_key not in self._search_cache:
-            payload = self._request_json(
-                {
-                    "action": "wbsearchentities",
-                    "search": label,
-                    "language": "en",
-                    "uselang": "en",
-                    "type": "item",
-                    "limit": "50",
-                    "format": "json",
-                }
-            )
-            results = payload.get("search", [])
-            if not isinstance(results, list):
-                raise ValueError("Wikidata returned malformed search results.")
-            self._search_cache[cache_key] = [
-                item for item in results if isinstance(item, dict)
-            ]
-        return self._search_cache[cache_key]
+        cached = self._get_cached(self._search_cache, cache_key)
+        if cached is not None:
+            return cached
+        self.stats["cache_misses"] += 1
+        payload = self._request_json(
+            {
+                "action": "wbsearchentities",
+                "search": label,
+                "language": "en",
+                "uselang": "en",
+                "type": "item",
+                "limit": "50",
+                "format": "json",
+            }
+        )
+        results = payload.get("search", [])
+        if not isinstance(results, list):
+            raise ValueError("Wikidata returned malformed search results.")
+        cleaned = [item for item in results if isinstance(item, dict)]
+        self._set_cached(self._search_cache, cache_key, cleaned)
+        return cleaned
 
     def _get_entity(self, entity_id: str) -> dict[str, Any]:
-        if entity_id not in self._entity_cache:
+        return self._get_entities([entity_id])[entity_id]
+
+    def _get_entities(
+        self, entity_ids: Sequence[str]
+    ) -> dict[str, dict[str, Any]]:
+        result: dict[str, dict[str, Any]] = {}
+        missing: list[str] = []
+        seen: set[str] = set()
+        for entity_id in entity_ids:
+            if entity_id in seen:
+                continue
+            seen.add(entity_id)
+            cached = self._get_cached(self._entity_cache, entity_id)
+            if cached is not None:
+                result[entity_id] = cached
+            else:
+                missing.append(entity_id)
+
+        for idx in range(0, len(missing), self.MAX_BATCH_ENTITY_IDS):
+            chunk = missing[idx : idx + self.MAX_BATCH_ENTITY_IDS]
+            self.stats["cache_misses"] += len(chunk)
             payload = self._request_json(
                 {
                     "action": "wbgetentities",
-                    "ids": entity_id,
+                    "ids": "|".join(chunk),
                     "props": "claims|labels|aliases|descriptions",
                     "languages": "en",
                     "format": "json",
                 }
             )
             entities = payload.get("entities", {})
-            entity = entities.get(entity_id) if isinstance(entities, dict) else None
-            if not isinstance(entity, dict):
-                raise ValueError(
-                    f"Wikidata returned no entity data for {entity_id}."
-                )
-            claims = entity.get("claims", {})
-            if not isinstance(claims, dict):
-                raise ValueError(
-                    f"Wikidata returned malformed claims for {entity_id}."
-                )
-            self._entity_cache[entity_id] = entity
-        return self._entity_cache[entity_id]
+            if not isinstance(entities, dict):
+                raise ValueError("Wikidata returned malformed entities payload.")
+            for entity_id in chunk:
+                entity = entities.get(entity_id)
+                if not isinstance(entity, dict):
+                    raise ValueError(
+                        f"Wikidata returned no entity data for {entity_id}."
+                    )
+                claims = entity.get("claims", {})
+                if not isinstance(claims, dict):
+                    raise ValueError(
+                        f"Wikidata returned malformed claims for {entity_id}."
+                    )
+                self._set_cached(self._entity_cache, entity_id, entity)
+                result[entity_id] = entity
+        return result
 
     def _request_json(self, params: Mapping[str, str]) -> dict[str, Any]:
         """Perform one API request and decode its JSON response."""
         if self._rate_limit_error is not None:
-            raise self._rate_limit_error
-        url = f"{self.API_URL}?{urlencode(params)}"
-        request = Request(url, headers={"User-Agent": self.user_agent})
+            if (
+                self._circuit_open_until is None
+                or time.monotonic() < self._circuit_open_until
+            ):
+                raise self._rate_limit_error
+            self._rate_limit_error = None
+            self._circuit_open_until = None
+
+        request_params = dict(params)
+        if (
+            self.maxlag is not None
+            and "maxlag" not in request_params
+            and request_params.get("action") in ("wbsearchentities", "wbgetentities")
+        ):
+            request_params["maxlag"] = str(self.maxlag)
+
+        url = f"{self.API_URL}?{urlencode(request_params)}"
+        request = Request(
+            url,
+            headers={
+                "User-Agent": self.user_agent,
+                "Accept-Encoding": "gzip, deflate",
+            },
+        )
         last_error: Optional[BaseException] = None
         for attempt in range(self.max_retries + 1):
+            if (
+                attempt == 0
+                and self.min_request_interval > 0
+                and self._last_request_at is not None
+            ):
+                elapsed = time.monotonic() - self._last_request_at
+                if elapsed < self.min_request_interval:
+                    time.sleep(self.min_request_interval - elapsed)
+            self._last_request_at = time.monotonic()
+            self.stats["http_requests"] += 1
             try:
                 with urlopen(request, timeout=self.timeout) as response:
-                    payload = json.loads(response.read().decode("utf-8"))
-                break
+                    raw_bytes = response.read()
+                    headers = getattr(response, "headers", None)
+                    encoding = (
+                        headers.get("Content-Encoding", "") if headers else ""
+                    ).lower()
+                    if "gzip" in encoding:
+                        raw_bytes = gzip.decompress(raw_bytes)
+                    elif "deflate" in encoding:
+                        raw_bytes = zlib.decompress(raw_bytes)
+                    payload = json.loads(raw_bytes.decode("utf-8"))
+                if not isinstance(payload, dict):
+                    raise ValueError(
+                        "Wikidata returned a non-object JSON response."
+                    )
+                if "error" in payload and isinstance(payload["error"], dict):
+                    err = payload["error"]
+                    code = str(err.get("code", "unknown"))
+                    info = str(err.get("info", "Wikidata API error"))
+                    if code == "maxlag" and attempt < self.max_retries:
+                        self.stats["retries"] += 1
+                        delay = min(
+                            5.0 * (2 ** attempt) + random.uniform(0.0, 1.0),
+                            self.max_retry_delay,
+                        )
+                        time.sleep(delay)
+                        continue
+                    self.stats["http_other_errors"] += 1
+                    raise RuntimeError(f"Wikidata API error ({code}): {info}")
+                self.stats["http_200"] += 1
+                return payload
             except HTTPError as exc:
                 last_error = exc
                 if exc.code == 429:
-                    delay = self._retry_delay(exc, attempt)
+                    self.stats["http_429"] += 1
+                    delay = self._retry_delay(exc, attempt, default_min=5.0)
                     if delay is None:
                         self._rate_limit_error = HTTPError(
                             exc.url,
@@ -835,34 +1028,58 @@ class WikidataClient:
                             exc.headers,
                             exc.fp,
                         )
+                        self._circuit_open_until = (
+                            time.monotonic() + self.circuit_breaker_cooldown
+                        )
                         raise self._rate_limit_error from exc
                     if attempt == self.max_retries:
                         self._rate_limit_error = exc
+                        self._circuit_open_until = (
+                            time.monotonic() + self.circuit_breaker_cooldown
+                        )
                         raise
+                    self.stats["retries"] += 1
                     time.sleep(delay)
                     continue
-                if exc.code not in (500, 502, 503, 504) or (
+                if exc.code == 503:
+                    self.stats["http_503"] += 1
+                    delay = self._retry_delay(exc, attempt, default_min=5.0)
+                    if delay is None or attempt == self.max_retries:
+                        raise
+                    self.stats["retries"] += 1
+                    time.sleep(delay)
+                    continue
+                self.stats["http_other_errors"] += 1
+                if exc.code not in (500, 502, 504) or (
                     attempt == self.max_retries
                 ):
                     raise
+                self.stats["retries"] += 1
                 time.sleep(
                     min(0.5 * (2 ** attempt), self.max_retry_delay)
                 )
             except (TimeoutError, ConnectionError, OSError) as exc:
                 last_error = exc
+                self.stats["http_other_errors"] += 1
                 if attempt == self.max_retries:
                     raise
-                time.sleep(min(0.5 * (2 ** attempt), self.max_retry_delay))
-        else:
-            raise RuntimeError(
-                f"Wikidata request failed after retries: {last_error}"
-            )
-        if not isinstance(payload, dict):
-            raise ValueError("Wikidata returned a non-object JSON response.")
-        return payload
+                self.stats["retries"] += 1
+                time.sleep(
+                    min(
+                        0.5 * (2 ** attempt) + random.uniform(0.0, 0.25),
+                        self.max_retry_delay,
+                    )
+                )
+        raise RuntimeError(
+            f"Wikidata request failed after retries: {last_error}"
+        )
 
     def _retry_delay(
-        self, error: HTTPError, attempt: int
+        self,
+        error: HTTPError,
+        attempt: int,
+        *,
+        default_min: float = 0.5,
     ) -> Optional[float]:
         retry_after = (
             error.headers.get("Retry-After") if error.headers else None
@@ -882,9 +1099,12 @@ class WikidataClient:
                         retry_at - datetime.now(tz=timezone.utc)
                     ).total_seconds()
                 except (TypeError, ValueError, OverflowError):
-                    delay = 0.5 * (2 ** attempt)
+                    delay = default_min * (2 ** attempt) + random.uniform(
+                        0.0, 1.0
+                    )
         else:
-            delay = 0.5 * (2 ** attempt)
+            jitter = random.uniform(0.0, 1.0) if default_min >= 5.0 else 0.0
+            delay = default_min * (2 ** attempt) + jitter
         delay = max(delay, 0.0)
         if delay > self.max_retry_delay:
             return None
@@ -916,6 +1136,16 @@ class WikidataClient:
         if isinstance(label, str):
             return label
         return "label unavailable"
+
+    @classmethod
+    def _has_restrictive_qualifiers(cls, statement: dict[str, Any]) -> bool:
+        """Return True if qualifiers bound the statement's validity in time."""
+        qualifiers = statement.get("qualifiers")
+        if not qualifiers:
+            return False
+        if not isinstance(qualifiers, dict):
+            return True
+        return any(pid in qualifiers for pid in cls.RESTRICTIVE_QUALIFIER_IDS)
 
     @staticmethod
     def _statement_context(statement: dict[str, Any]) -> str:

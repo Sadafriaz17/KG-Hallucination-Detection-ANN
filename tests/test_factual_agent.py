@@ -507,7 +507,10 @@ def test_server_errors_retry_before_success(monkeypatch, status):
 
     assert client._request_json({"action": "test"}) == {"ok": True}
     assert attempts["count"] == 2
-    assert sleeps == [0.5]
+    if status == 503:
+        assert len(sleeps) == 1 and sleeps[0] >= 5.0
+    else:
+        assert sleeps == [0.5]
 
 
 def test_retry_after_is_honored_when_within_wait_budget(monkeypatch):
@@ -1108,3 +1111,248 @@ def test_configured_mappings_cover_dataset_relations_and_reject_subjective_ones(
         assert relation in mapped, f"missing Wikidata mapping for {relation}"
     for relation in ("most popular food", "friendliest city", "leader"):
         assert relation not in mapped, f"{relation} must remain unmapped"
+
+
+def test_request_headers_include_contact_user_agent_and_gzip(monkeypatch):
+    import gzip as _gzip
+
+    captured = {}
+
+    def mock_urlopen(request, timeout):
+        captured["ua"] = request.headers.get("User-agent")
+        captured["ae"] = request.headers.get("Accept-encoding")
+        captured["url"] = request.full_url
+        compressed = _gzip.compress(b'{"search": []}')
+        return type("Response", (), {
+            "headers": {"Content-Encoding": "gzip"},
+            "__enter__": lambda self: self,
+            "__exit__": lambda self, *args: None,
+            "read": lambda self: compressed,
+        })()
+
+    monkeypatch.setattr(
+        "agents.factual_verification.factual_agent.urlopen", mock_urlopen
+    )
+    client = WikidataClient()
+    payload = client._request_json({"action": "wbsearchentities", "search": "x"})
+
+    assert payload == {"search": []}
+    assert "@" in captured["ua"] or "http" in captured["ua"]
+    assert captured["ae"] == "gzip, deflate"
+    assert "maxlag=5" in captured["url"]
+
+
+def test_http_429_without_retry_after_waits_at_least_5_seconds(monkeypatch):
+    client = WikidataClient(max_retries=1, max_retry_delay=60.0)
+    attempts = {"count": 0}
+    sleeps = []
+
+    def mock_urlopen(request, timeout):
+        attempts["count"] += 1
+        if attempts["count"] == 1:
+            raise HTTPError(request.full_url, 429, "rate limited", {}, None)
+        return type("Response", (), {
+            "__enter__": lambda self: self,
+            "__exit__": lambda self, *args: None,
+            "read": lambda self: b'{"ok": true}',
+        })()
+
+    monkeypatch.setattr(
+        "agents.factual_verification.factual_agent.urlopen", mock_urlopen
+    )
+    monkeypatch.setattr(
+        "agents.factual_verification.factual_agent.time.sleep", sleeps.append
+    )
+
+    assert client._request_json({"action": "test"}) == {"ok": True}
+    assert attempts["count"] == 2
+    assert len(sleeps) == 1 and sleeps[0] >= 5.0
+
+
+def test_http_503_with_retry_after_honors_header(monkeypatch):
+    client = WikidataClient(max_retries=1, max_retry_delay=60.0)
+    attempts = {"count": 0}
+    sleeps = []
+
+    def mock_urlopen(request, timeout):
+        attempts["count"] += 1
+        if attempts["count"] == 1:
+            raise HTTPError(
+                request.full_url, 503, "unavailable", {"Retry-After": "6"}, None
+            )
+        return type("Response", (), {
+            "__enter__": lambda self: self,
+            "__exit__": lambda self, *args: None,
+            "read": lambda self: b'{"ok": true}',
+        })()
+
+    monkeypatch.setattr(
+        "agents.factual_verification.factual_agent.urlopen", mock_urlopen
+    )
+    monkeypatch.setattr(
+        "agents.factual_verification.factual_agent.time.sleep", sleeps.append
+    )
+
+    assert client._request_json({"action": "test"}) == {"ok": True}
+    assert sleeps == [6.0]
+
+
+def test_maxlag_error_retries_then_reports_api_error(monkeypatch, tmp_path):
+    attempts = {"count": 0}
+
+    def mock_urlopen(request, timeout):
+        attempts["count"] += 1
+        return type("Response", (), {
+            "__enter__": lambda self: self,
+            "__exit__": lambda self, *args: None,
+            "read": lambda self: b'{"error": {"code": "maxlag", "info": "lagged"}}',
+        })()
+
+    monkeypatch.setattr(
+        "agents.factual_verification.factual_agent.urlopen", mock_urlopen
+    )
+    monkeypatch.setattr(
+        "agents.factual_verification.factual_agent.time.sleep", lambda _: None
+    )
+    client = WikidataClient(max_retries=1)
+    result = FactualVerificationAgent(output_dir=tmp_path, client=client).verify(
+        _triple()
+    )
+
+    assert attempts["count"] == 2
+    assert result.verdict == "INSUFFICIENT_EVIDENCE"
+    assert result.evidence_status == "API_ERROR"
+    assert "maxlag" in result.explanation
+
+
+def test_timeout_retries_then_reports_api_error(monkeypatch, tmp_path):
+    attempts = {"count": 0}
+
+    def mock_urlopen(request, timeout):
+        attempts["count"] += 1
+        raise TimeoutError("timed out")
+
+    monkeypatch.setattr(
+        "agents.factual_verification.factual_agent.urlopen", mock_urlopen
+    )
+    monkeypatch.setattr(
+        "agents.factual_verification.factual_agent.time.sleep", lambda _: None
+    )
+    client = WikidataClient(max_retries=1)
+    result = FactualVerificationAgent(output_dir=tmp_path, client=client).verify(
+        _triple()
+    )
+
+    assert attempts["count"] == 2
+    assert result.verdict == "INSUFFICIENT_EVIDENCE"
+    assert result.evidence_status == "API_ERROR"
+    assert "TimeoutError" in result.explanation
+
+
+def test_circuit_breaker_recovers_after_cooldown(monkeypatch):
+    now = {"t": 100.0}
+    monkeypatch.setattr(
+        "agents.factual_verification.factual_agent.time.monotonic",
+        lambda: now["t"],
+    )
+    monkeypatch.setattr(
+        "agents.factual_verification.factual_agent.time.sleep", lambda _: None
+    )
+    attempts = {"count": 0}
+
+    def mock_urlopen(request, timeout):
+        attempts["count"] += 1
+        if attempts["count"] == 1:
+            raise HTTPError(
+                request.full_url, 429, "rate limited", {"Retry-After": "90"}, None
+            )
+        return type("Response", (), {
+            "__enter__": lambda self: self,
+            "__exit__": lambda self, *args: None,
+            "read": lambda self: b'{"ok": true}',
+        })()
+
+    monkeypatch.setattr(
+        "agents.factual_verification.factual_agent.urlopen", mock_urlopen
+    )
+    client = WikidataClient(max_retry_delay=10.0, circuit_breaker_cooldown=30.0)
+
+    with pytest.raises(HTTPError):
+        client._request_json({"action": "first"})
+    with pytest.raises(HTTPError):
+        client._request_json({"action": "while_open"})
+    assert attempts["count"] == 1
+
+    now["t"] += 31.0
+    assert client._request_json({"action": "after_cooldown"}) == {"ok": True}
+    assert attempts["count"] == 2
+
+
+def test_cache_expiration_forces_refetch_and_failures_not_cached(monkeypatch):
+    now = {"t": 10.0}
+    monkeypatch.setattr(
+        "agents.factual_verification.factual_agent.time.monotonic",
+        lambda: now["t"],
+    )
+    client = WikidataClient(cache_ttl=5.0, min_request_interval=0.0)
+    calls = {"count": 0}
+
+    def mock_request(params):
+        calls["count"] += 1
+        if calls["count"] == 1:
+            raise ValueError("transient error")
+        return {"search": [{"id": "Q843", "label": "Pakistan"}]}
+
+    monkeypatch.setattr(client, "_request_json", mock_request)
+
+    with pytest.raises(ValueError):
+        client._search_entities("Pakistan")
+    assert len(client._search_cache) == 0
+
+    assert len(client._search_entities("Pakistan")) == 1
+    assert calls["count"] == 2
+    assert len(client._search_entities("Pakistan")) == 1
+    assert calls["count"] == 2
+
+    now["t"] += 6.0
+    assert len(client._search_entities("Pakistan")) == 1
+    assert calls["count"] == 3
+
+
+def test_start_time_qualifier_without_end_time_confirms_correct_claim(monkeypatch):
+    client = _wikidata_client(
+        monkeypatch,
+        [_claim("Q1362", qualifiers={"P580": [{"time": "+1967-08-14T00:00:00Z"}]})],
+    )
+
+    result = client.verify_claim("Pakistan", "Capital", "Islamabad")
+
+    assert result.verdict == "FACTUALLY_CORRECT"
+    assert result.evidence_status == "OK"
+
+
+def test_novalue_p279_on_competing_candidate_resolves_as_incompatible(monkeypatch):
+    client = _wikidata_client(monkeypatch, [_claim("Q1362")])
+
+    def mock_request(params):
+        if params["action"] == "wbsearchentities":
+            if params["search"] == "Pakistan":
+                return {"search": [
+                    {"id": "Q843", "label": "Pakistan"},
+                    {"id": "Q900", "label": "Pakistan"},
+                ]}
+            return {"search": [{"id": "Q1362", "label": "Islamabad"}]}
+        return {
+            "entities": {
+                "Q843": {"claims": {"P31": [_claim("Q6256")], "P36": [_claim("Q1362")]}},
+                "Q900": {"claims": {"P31": [_claim("Q901")]}},
+                "Q901": {"claims": {"P279": [{"rank": "normal", "mainsnak": {"snaktype": "novalue"}}]}},
+                "Q1362": {"claims": {"P31": [_claim("Q515")]}},
+            }
+        }
+
+    monkeypatch.setattr(client, "_request_json", mock_request)
+    result = client.verify_claim("Pakistan", "Capital", "Islamabad")
+
+    assert result.verdict == "FACTUALLY_CORRECT"
+    assert result.evidence_status == "OK"
