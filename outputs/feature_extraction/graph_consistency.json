@@ -1,0 +1,742 @@
+[
+    {
+        "triple_id": "T0101",
+        "verdict": "CONFLICT",
+        "confidence": 0.95,
+        "conflict_score": 1.0,
+        "evidence": [
+            "Conflicting objects: ['Islamabad', 'Lahore']",
+            "Related triple IDs: ['T0101', 'T0105']"
+        ],
+        "explanation": "Multiple different objects are assigned to the single-valued relation 'Capital' for subject 'Pakistan'. The graph contains a structural conflict. This agent cannot determine which object is factually correct."
+    },
+    {
+        "triple_id": "T0102",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No conflict was found under the configured graph rules for relation 'Currency'. This does not establish factual correctness."
+    },
+    {
+        "triple_id": "T0103",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No structural conflict was detected."
+    },
+    {
+        "triple_id": "T0104",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No structural conflict was detected."
+    },
+    {
+        "triple_id": "T0105",
+        "verdict": "CONFLICT",
+        "confidence": 0.95,
+        "conflict_score": 1.0,
+        "evidence": [
+            "Conflicting objects: ['Islamabad', 'Lahore']",
+            "Related triple IDs: ['T0101', 'T0105']"
+        ],
+        "explanation": "Multiple different objects are assigned to the single-valued relation 'Capital' for subject 'Pakistan'. The graph contains a structural conflict. This agent cannot determine which object is factually correct."
+    },
+    {
+        "triple_id": "T0106",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No conflict was found under the configured graph rules for relation 'Currency'. This does not establish factual correctness."
+    },
+    {
+        "triple_id": "T0107",
+        "verdict": "UNCERTAIN",
+        "confidence": 0.85,
+        "conflict_score": 0.0,
+        "evidence": [
+            "Relation: Most popular food. Object: No objectively established answer."
+        ],
+        "explanation": "The triple contains a subjective or placeholder value. Its consistency cannot be reliably determined from graph structure alone."
+    },
+    {
+        "triple_id": "T0108",
+        "verdict": "UNCERTAIN",
+        "confidence": 0.85,
+        "conflict_score": 0.0,
+        "evidence": [
+            "Relation: Friendliest city. Object: No objectively established answer."
+        ],
+        "explanation": "The triple contains a subjective or placeholder value. Its consistency cannot be reliably determined from graph structure alone."
+    },
+    {
+        "triple_id": "T0201",
+        "verdict": "CONFLICT",
+        "confidence": 0.95,
+        "conflict_score": 1.0,
+        "evidence": [
+            "Conflicting objects: ['Kolkata', 'New Delhi']",
+            "Related triple IDs: ['T0201', 'T0205']"
+        ],
+        "explanation": "Multiple different objects are assigned to the single-valued relation 'Capital' for subject 'India'. The graph contains a structural conflict. This agent cannot determine which object is factually correct."
+    },
+    {
+        "triple_id": "T0202",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No conflict was found under the configured graph rules for relation 'Currency'. This does not establish factual correctness."
+    },
+    {
+        "triple_id": "T0203",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No structural conflict was detected."
+    },
+    {
+        "triple_id": "T0204",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No structural conflict was detected."
+    },
+    {
+        "triple_id": "T0205",
+        "verdict": "CONFLICT",
+        "confidence": 0.95,
+        "conflict_score": 1.0,
+        "evidence": [
+            "Conflicting objects: ['Kolkata', 'New Delhi']",
+            "Related triple IDs: ['T0201', 'T0205']"
+        ],
+        "explanation": "Multiple different objects are assigned to the single-valued relation 'Capital' for subject 'India'. The graph contains a structural conflict. This agent cannot determine which object is factually correct."
+    },
+    {
+        "triple_id": "T0206",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No conflict was found under the configured graph rules for relation 'Currency'. This does not establish factual correctness."
+    },
+    {
+        "triple_id": "T0207",
+        "verdict": "UNCERTAIN",
+        "confidence": 0.85,
+        "conflict_score": 0.0,
+        "evidence": [
+            "Relation: Most popular food. Object: No objectively established answer."
+        ],
+        "explanation": "The triple contains a subjective or placeholder value. Its consistency cannot be reliably determined from graph structure alone."
+    },
+    {
+        "triple_id": "T0208",
+        "verdict": "UNCERTAIN",
+        "confidence": 0.85,
+        "conflict_score": 0.0,
+        "evidence": [
+            "Relation: Friendliest city. Object: No objectively established answer."
+        ],
+        "explanation": "The triple contains a subjective or placeholder value. Its consistency cannot be reliably determined from graph structure alone."
+    },
+    {
+        "triple_id": "T0301",
+        "verdict": "CONFLICT",
+        "confidence": 0.95,
+        "conflict_score": 1.0,
+        "evidence": [
+            "Conflicting objects: ['Beijing', 'Tokyo']",
+            "Related triple IDs: ['T0301', 'T0305']"
+        ],
+        "explanation": "Multiple different objects are assigned to the single-valued relation 'Capital' for subject 'China'. The graph contains a structural conflict. This agent cannot determine which object is factually correct."
+    },
+    {
+        "triple_id": "T0302",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No conflict was found under the configured graph rules for relation 'Currency'. This does not establish factual correctness."
+    },
+    {
+        "triple_id": "T0303",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No structural conflict was detected."
+    },
+    {
+        "triple_id": "T0304",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No structural conflict was detected."
+    },
+    {
+        "triple_id": "T0305",
+        "verdict": "CONFLICT",
+        "confidence": 0.95,
+        "conflict_score": 1.0,
+        "evidence": [
+            "Conflicting objects: ['Beijing', 'Tokyo']",
+            "Related triple IDs: ['T0301', 'T0305']"
+        ],
+        "explanation": "Multiple different objects are assigned to the single-valued relation 'Capital' for subject 'China'. The graph contains a structural conflict. This agent cannot determine which object is factually correct."
+    },
+    {
+        "triple_id": "T0306",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No conflict was found under the configured graph rules for relation 'Currency'. This does not establish factual correctness."
+    },
+    {
+        "triple_id": "T0307",
+        "verdict": "UNCERTAIN",
+        "confidence": 0.85,
+        "conflict_score": 0.0,
+        "evidence": [
+            "Relation: Most popular food. Object: No objectively established answer."
+        ],
+        "explanation": "The triple contains a subjective or placeholder value. Its consistency cannot be reliably determined from graph structure alone."
+    },
+    {
+        "triple_id": "T0308",
+        "verdict": "UNCERTAIN",
+        "confidence": 0.85,
+        "conflict_score": 0.0,
+        "evidence": [
+            "Relation: Friendliest city. Object: No objectively established answer."
+        ],
+        "explanation": "The triple contains a subjective or placeholder value. Its consistency cannot be reliably determined from graph structure alone."
+    },
+    {
+        "triple_id": "T0401",
+        "verdict": "CONFLICT",
+        "confidence": 0.95,
+        "conflict_score": 1.0,
+        "evidence": [
+            "Conflicting objects: ['Osaka', 'Tokyo']",
+            "Related triple IDs: ['T0401', 'T0405']"
+        ],
+        "explanation": "Multiple different objects are assigned to the single-valued relation 'Capital' for subject 'Japan'. The graph contains a structural conflict. This agent cannot determine which object is factually correct."
+    },
+    {
+        "triple_id": "T0402",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No conflict was found under the configured graph rules for relation 'Currency'. This does not establish factual correctness."
+    },
+    {
+        "triple_id": "T0403",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No structural conflict was detected."
+    },
+    {
+        "triple_id": "T0404",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No structural conflict was detected."
+    },
+    {
+        "triple_id": "T0405",
+        "verdict": "CONFLICT",
+        "confidence": 0.95,
+        "conflict_score": 1.0,
+        "evidence": [
+            "Conflicting objects: ['Osaka', 'Tokyo']",
+            "Related triple IDs: ['T0401', 'T0405']"
+        ],
+        "explanation": "Multiple different objects are assigned to the single-valued relation 'Capital' for subject 'Japan'. The graph contains a structural conflict. This agent cannot determine which object is factually correct."
+    },
+    {
+        "triple_id": "T0406",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No conflict was found under the configured graph rules for relation 'Currency'. This does not establish factual correctness."
+    },
+    {
+        "triple_id": "T0407",
+        "verdict": "UNCERTAIN",
+        "confidence": 0.85,
+        "conflict_score": 0.0,
+        "evidence": [
+            "Relation: Most popular food. Object: No objectively established answer."
+        ],
+        "explanation": "The triple contains a subjective or placeholder value. Its consistency cannot be reliably determined from graph structure alone."
+    },
+    {
+        "triple_id": "T0408",
+        "verdict": "UNCERTAIN",
+        "confidence": 0.85,
+        "conflict_score": 0.0,
+        "evidence": [
+            "Relation: Friendliest city. Object: No objectively established answer."
+        ],
+        "explanation": "The triple contains a subjective or placeholder value. Its consistency cannot be reliably determined from graph structure alone."
+    },
+    {
+        "triple_id": "T0501",
+        "verdict": "CONFLICT",
+        "confidence": 0.95,
+        "conflict_score": 1.0,
+        "evidence": [
+            "Conflicting objects: ['Lyon', 'Paris']",
+            "Related triple IDs: ['T0501', 'T0505']"
+        ],
+        "explanation": "Multiple different objects are assigned to the single-valued relation 'Capital' for subject 'France'. The graph contains a structural conflict. This agent cannot determine which object is factually correct."
+    },
+    {
+        "triple_id": "T0502",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No conflict was found under the configured graph rules for relation 'Currency'. This does not establish factual correctness."
+    },
+    {
+        "triple_id": "T0503",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No structural conflict was detected."
+    },
+    {
+        "triple_id": "T0504",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No structural conflict was detected."
+    },
+    {
+        "triple_id": "T0505",
+        "verdict": "CONFLICT",
+        "confidence": 0.95,
+        "conflict_score": 1.0,
+        "evidence": [
+            "Conflicting objects: ['Lyon', 'Paris']",
+            "Related triple IDs: ['T0501', 'T0505']"
+        ],
+        "explanation": "Multiple different objects are assigned to the single-valued relation 'Capital' for subject 'France'. The graph contains a structural conflict. This agent cannot determine which object is factually correct."
+    },
+    {
+        "triple_id": "T0506",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No conflict was found under the configured graph rules for relation 'Currency'. This does not establish factual correctness."
+    },
+    {
+        "triple_id": "T0507",
+        "verdict": "UNCERTAIN",
+        "confidence": 0.85,
+        "conflict_score": 0.0,
+        "evidence": [
+            "Relation: Most popular food. Object: No objectively established answer."
+        ],
+        "explanation": "The triple contains a subjective or placeholder value. Its consistency cannot be reliably determined from graph structure alone."
+    },
+    {
+        "triple_id": "T0508",
+        "verdict": "UNCERTAIN",
+        "confidence": 0.85,
+        "conflict_score": 0.0,
+        "evidence": [
+            "Relation: Friendliest city. Object: No objectively established answer."
+        ],
+        "explanation": "The triple contains a subjective or placeholder value. Its consistency cannot be reliably determined from graph structure alone."
+    },
+    {
+        "triple_id": "T0601",
+        "verdict": "CONFLICT",
+        "confidence": 0.95,
+        "conflict_score": 1.0,
+        "evidence": [
+            "Conflicting objects: ['Berlin', 'Hamburg']",
+            "Related triple IDs: ['T0601', 'T0605']"
+        ],
+        "explanation": "Multiple different objects are assigned to the single-valued relation 'Capital' for subject 'Germany'. The graph contains a structural conflict. This agent cannot determine which object is factually correct."
+    },
+    {
+        "triple_id": "T0602",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No conflict was found under the configured graph rules for relation 'Currency'. This does not establish factual correctness."
+    },
+    {
+        "triple_id": "T0603",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No structural conflict was detected."
+    },
+    {
+        "triple_id": "T0604",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No structural conflict was detected."
+    },
+    {
+        "triple_id": "T0605",
+        "verdict": "CONFLICT",
+        "confidence": 0.95,
+        "conflict_score": 1.0,
+        "evidence": [
+            "Conflicting objects: ['Berlin', 'Hamburg']",
+            "Related triple IDs: ['T0601', 'T0605']"
+        ],
+        "explanation": "Multiple different objects are assigned to the single-valued relation 'Capital' for subject 'Germany'. The graph contains a structural conflict. This agent cannot determine which object is factually correct."
+    },
+    {
+        "triple_id": "T0606",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No conflict was found under the configured graph rules for relation 'Currency'. This does not establish factual correctness."
+    },
+    {
+        "triple_id": "T0607",
+        "verdict": "UNCERTAIN",
+        "confidence": 0.85,
+        "conflict_score": 0.0,
+        "evidence": [
+            "Relation: Most popular food. Object: No objectively established answer."
+        ],
+        "explanation": "The triple contains a subjective or placeholder value. Its consistency cannot be reliably determined from graph structure alone."
+    },
+    {
+        "triple_id": "T0608",
+        "verdict": "UNCERTAIN",
+        "confidence": 0.85,
+        "conflict_score": 0.0,
+        "evidence": [
+            "Relation: Friendliest city. Object: No objectively established answer."
+        ],
+        "explanation": "The triple contains a subjective or placeholder value. Its consistency cannot be reliably determined from graph structure alone."
+    },
+    {
+        "triple_id": "T0701",
+        "verdict": "CONFLICT",
+        "confidence": 0.95,
+        "conflict_score": 1.0,
+        "evidence": [
+            "Conflicting objects: ['Milan', 'Rome']",
+            "Related triple IDs: ['T0701', 'T0705']"
+        ],
+        "explanation": "Multiple different objects are assigned to the single-valued relation 'Capital' for subject 'Italy'. The graph contains a structural conflict. This agent cannot determine which object is factually correct."
+    },
+    {
+        "triple_id": "T0702",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No conflict was found under the configured graph rules for relation 'Currency'. This does not establish factual correctness."
+    },
+    {
+        "triple_id": "T0703",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No structural conflict was detected."
+    },
+    {
+        "triple_id": "T0704",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No structural conflict was detected."
+    },
+    {
+        "triple_id": "T0705",
+        "verdict": "CONFLICT",
+        "confidence": 0.95,
+        "conflict_score": 1.0,
+        "evidence": [
+            "Conflicting objects: ['Milan', 'Rome']",
+            "Related triple IDs: ['T0701', 'T0705']"
+        ],
+        "explanation": "Multiple different objects are assigned to the single-valued relation 'Capital' for subject 'Italy'. The graph contains a structural conflict. This agent cannot determine which object is factually correct."
+    },
+    {
+        "triple_id": "T0706",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No conflict was found under the configured graph rules for relation 'Currency'. This does not establish factual correctness."
+    },
+    {
+        "triple_id": "T0707",
+        "verdict": "UNCERTAIN",
+        "confidence": 0.85,
+        "conflict_score": 0.0,
+        "evidence": [
+            "Relation: Most popular food. Object: No objectively established answer."
+        ],
+        "explanation": "The triple contains a subjective or placeholder value. Its consistency cannot be reliably determined from graph structure alone."
+    },
+    {
+        "triple_id": "T0708",
+        "verdict": "UNCERTAIN",
+        "confidence": 0.85,
+        "conflict_score": 0.0,
+        "evidence": [
+            "Relation: Friendliest city. Object: No objectively established answer."
+        ],
+        "explanation": "The triple contains a subjective or placeholder value. Its consistency cannot be reliably determined from graph structure alone."
+    },
+    {
+        "triple_id": "T0801",
+        "verdict": "CONFLICT",
+        "confidence": 0.95,
+        "conflict_score": 1.0,
+        "evidence": [
+            "Conflicting objects: ['Montreal', 'Ottawa']",
+            "Related triple IDs: ['T0801', 'T0805']"
+        ],
+        "explanation": "Multiple different objects are assigned to the single-valued relation 'Capital' for subject 'Canada'. The graph contains a structural conflict. This agent cannot determine which object is factually correct."
+    },
+    {
+        "triple_id": "T0802",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No conflict was found under the configured graph rules for relation 'Currency'. This does not establish factual correctness."
+    },
+    {
+        "triple_id": "T0803",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No structural conflict was detected."
+    },
+    {
+        "triple_id": "T0804",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No structural conflict was detected."
+    },
+    {
+        "triple_id": "T0805",
+        "verdict": "CONFLICT",
+        "confidence": 0.95,
+        "conflict_score": 1.0,
+        "evidence": [
+            "Conflicting objects: ['Montreal', 'Ottawa']",
+            "Related triple IDs: ['T0801', 'T0805']"
+        ],
+        "explanation": "Multiple different objects are assigned to the single-valued relation 'Capital' for subject 'Canada'. The graph contains a structural conflict. This agent cannot determine which object is factually correct."
+    },
+    {
+        "triple_id": "T0806",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No conflict was found under the configured graph rules for relation 'Currency'. This does not establish factual correctness."
+    },
+    {
+        "triple_id": "T0807",
+        "verdict": "UNCERTAIN",
+        "confidence": 0.85,
+        "conflict_score": 0.0,
+        "evidence": [
+            "Relation: Most popular food. Object: No objectively established answer."
+        ],
+        "explanation": "The triple contains a subjective or placeholder value. Its consistency cannot be reliably determined from graph structure alone."
+    },
+    {
+        "triple_id": "T0808",
+        "verdict": "UNCERTAIN",
+        "confidence": 0.85,
+        "conflict_score": 0.0,
+        "evidence": [
+            "Relation: Friendliest city. Object: No objectively established answer."
+        ],
+        "explanation": "The triple contains a subjective or placeholder value. Its consistency cannot be reliably determined from graph structure alone."
+    },
+    {
+        "triple_id": "T0901",
+        "verdict": "CONFLICT",
+        "confidence": 0.95,
+        "conflict_score": 1.0,
+        "evidence": [
+            "Conflicting objects: ['Canberra', 'Melbourne']",
+            "Related triple IDs: ['T0901', 'T0905']"
+        ],
+        "explanation": "Multiple different objects are assigned to the single-valued relation 'Capital' for subject 'Australia'. The graph contains a structural conflict. This agent cannot determine which object is factually correct."
+    },
+    {
+        "triple_id": "T0902",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No conflict was found under the configured graph rules for relation 'Currency'. This does not establish factual correctness."
+    },
+    {
+        "triple_id": "T0903",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No structural conflict was detected."
+    },
+    {
+        "triple_id": "T0904",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No structural conflict was detected."
+    },
+    {
+        "triple_id": "T0905",
+        "verdict": "CONFLICT",
+        "confidence": 0.95,
+        "conflict_score": 1.0,
+        "evidence": [
+            "Conflicting objects: ['Canberra', 'Melbourne']",
+            "Related triple IDs: ['T0901', 'T0905']"
+        ],
+        "explanation": "Multiple different objects are assigned to the single-valued relation 'Capital' for subject 'Australia'. The graph contains a structural conflict. This agent cannot determine which object is factually correct."
+    },
+    {
+        "triple_id": "T0906",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No conflict was found under the configured graph rules for relation 'Currency'. This does not establish factual correctness."
+    },
+    {
+        "triple_id": "T0907",
+        "verdict": "UNCERTAIN",
+        "confidence": 0.85,
+        "conflict_score": 0.0,
+        "evidence": [
+            "Relation: Most popular food. Object: No objectively established answer."
+        ],
+        "explanation": "The triple contains a subjective or placeholder value. Its consistency cannot be reliably determined from graph structure alone."
+    },
+    {
+        "triple_id": "T0908",
+        "verdict": "UNCERTAIN",
+        "confidence": 0.85,
+        "conflict_score": 0.0,
+        "evidence": [
+            "Relation: Friendliest city. Object: No objectively established answer."
+        ],
+        "explanation": "The triple contains a subjective or placeholder value. Its consistency cannot be reliably determined from graph structure alone."
+    },
+    {
+        "triple_id": "T1001",
+        "verdict": "CONFLICT",
+        "confidence": 0.95,
+        "conflict_score": 1.0,
+        "evidence": [
+            "Conflicting objects: ['Brasília', 'Rio de Janeiro']",
+            "Related triple IDs: ['T1001', 'T1005']"
+        ],
+        "explanation": "Multiple different objects are assigned to the single-valued relation 'Capital' for subject 'Brazil'. The graph contains a structural conflict. This agent cannot determine which object is factually correct."
+    },
+    {
+        "triple_id": "T1002",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No conflict was found under the configured graph rules for relation 'Currency'. This does not establish factual correctness."
+    },
+    {
+        "triple_id": "T1003",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No structural conflict was detected."
+    },
+    {
+        "triple_id": "T1004",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No structural conflict was detected."
+    },
+    {
+        "triple_id": "T1005",
+        "verdict": "CONFLICT",
+        "confidence": 0.95,
+        "conflict_score": 1.0,
+        "evidence": [
+            "Conflicting objects: ['Brasília', 'Rio de Janeiro']",
+            "Related triple IDs: ['T1001', 'T1005']"
+        ],
+        "explanation": "Multiple different objects are assigned to the single-valued relation 'Capital' for subject 'Brazil'. The graph contains a structural conflict. This agent cannot determine which object is factually correct."
+    },
+    {
+        "triple_id": "T1006",
+        "verdict": "CONSISTENT",
+        "confidence": 0.9,
+        "conflict_score": 0.0,
+        "evidence": [],
+        "explanation": "No conflict was found under the configured graph rules for relation 'Currency'. This does not establish factual correctness."
+    },
+    {
+        "triple_id": "T1007",
+        "verdict": "UNCERTAIN",
+        "confidence": 0.85,
+        "conflict_score": 0.0,
+        "evidence": [
+            "Relation: Most popular food. Object: No objectively established answer."
+        ],
+        "explanation": "The triple contains a subjective or placeholder value. Its consistency cannot be reliably determined from graph structure alone."
+    },
+    {
+        "triple_id": "T1008",
+        "verdict": "UNCERTAIN",
+        "confidence": 0.85,
+        "conflict_score": 0.0,
+        "evidence": [
+            "Relation: Friendliest city. Object: No objectively established answer."
+        ],
+        "explanation": "The triple contains a subjective or placeholder value. Its consistency cannot be reliably determined from graph structure alone."
+    }
+]
