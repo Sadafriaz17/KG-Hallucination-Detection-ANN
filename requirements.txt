@@ -36,6 +36,6 @@ pyvis>=0.3.2,<1.0
 # Additional dependencies, if any, are owned by Member 2.
 #
 # --- ANN model (Member 2) ---
-# torch             # or tensorflow
-# scikit-learn      # feature engineering + evaluation metrics
+torch             # or tensorflow
+scikit-learn      # feature engineering + evaluation metrics
 # ---------------------------------------------------------------------------

@@ -143,6 +143,10 @@ class WikidataClient:
         "Q486972",     # human settlement
         "Q5119",       # capital
     }
+    CORE_CITY_TYPE_IDS = frozenset({
+        "Q515",        # city
+        "Q5119",       # capital
+    })
     CURRENCY_TYPE_IDS = {"Q8142"}     # currency
     CONTINENT_TYPE_IDS = {"Q5107"}    # continent
     LANGUAGE_TYPE_IDS = {"Q34770"}    # language
@@ -183,6 +187,17 @@ class WikidataClient:
         "research-contact@example.org)"
     )
     RESTRICTIVE_QUALIFIER_IDS = frozenset({"P582", "P585"})
+    NON_RESTRICTIVE_REFUTATION_QUALIFIER_IDS = frozenset({
+        "P580",   # start time (active claim when no P582/P585)
+        "P7452",  # reason for preferred rank
+        "P805",   # statement is subject of
+        "P5102",  # nature of statement
+    })
+    TRANSIENT_API_ERROR_CODES = frozenset({
+        "maxlag",
+        "cirrussearch-too-busy-error",
+    })
+    SINGLE_VALUED_PROPERTY_IDS = frozenset({"P36", "P13574"})
     MAX_BATCH_ENTITY_IDS = 50
 
     def __init__(
@@ -301,6 +316,7 @@ class WikidataClient:
             relation=relation_key,
             role="object",
             qid=object_qid,
+            country_qid=subject_match["id"],
         )
         if object_match is None:
             return self._inconclusive(
@@ -356,6 +372,39 @@ class WikidataClient:
             target_statements.append((statement, target_id))
 
         source = f"{self.ITEM_URL}{subject_id}"
+        active_target_statements = [
+            (statement, target)
+            for statement, target in target_statements
+            if not self._has_restrictive_qualifiers(statement)
+        ]
+        active_targets = {target for _, target in active_target_statements}
+        if (
+            property_id in self.SINGLE_VALUED_PROPERTY_IDS
+            and len(active_targets) > 1
+        ):
+            competing_evidence = (
+                f"Wikidata item {subject_id} has multiple competing active "
+                f"{property_id} ({property_label}) statement target(s) "
+                f"{', '.join(dict.fromkeys(t for _, t in active_target_statements))}; "
+                f"queried object is {object_id}. Retrieved statement context: "
+                + "; ".join(
+                    f"target {target}: {self._statement_context(statement)}"
+                    for statement, target in active_target_statements
+                )
+            )
+            return EvidenceAssessment(
+                verdict="INSUFFICIENT_EVIDENCE",
+                confidence=0.0,
+                evidence=competing_evidence,
+                evidence_source=source,
+                explanation=(
+                    f"Wikidata records multiple competing active {property_label} "
+                    f"values ({property_id}) without a single preferred consensus; "
+                    "no factual verdict was inferred."
+                ),
+                evidence_status="INSUFFICIENT_EVIDENCE",
+            )
+
         matching_statements = [
             statement
             for statement, target in target_statements
@@ -437,9 +486,13 @@ class WikidataClient:
         can_conclude_incorrect = (
             exclusive
             and complete_values
-            and len(statements) == 1
-            and len(targets) == 1
-            and not statements[0].get("qualifiers")
+            and len(targets) >= 1
+            and len(targets) == len(statements)
+            and len(set(targets)) == 1
+            and all(
+                not self._has_restrictive_refutation_qualifiers(statement)
+                for statement in statements
+            )
         )
         if can_conclude_incorrect:
             return EvidenceAssessment(
@@ -448,7 +501,7 @@ class WikidataClient:
                 evidence=evidence,
                 evidence_source=source,
                 explanation=(
-                    f"Wikidata records a single unqualified {property_label} "
+                    f"Wikidata records a single active {property_label} "
                     "value that differs from the queried object."
                 ),
                 evidence_status="OK",
@@ -474,6 +527,7 @@ class WikidataClient:
         relation: Optional[str] = None,
         role: str = "subject",
         qid: Optional[str] = None,
+        country_qid: Optional[str] = None,
     ) -> tuple[Optional[dict[str, Any]], str]:
         label_is_qid = self._is_qid(label)
         if qid is None and label_is_qid:
@@ -492,44 +546,89 @@ class WikidataClient:
                 label_is_qid=label_is_qid,
             )
 
-        exact_matches = [
+        search_results = self._search_entities(label)
+        exact_matches = self._unique_candidates([
             {**item, "_resolution_basis": "exact English label"}
-            for item in self._search_entities(label)
+            for item in search_results
             if isinstance(item.get("label"), str)
             and item["label"].casefold() == label.casefold()
             and isinstance(item.get("id"), str)
-        ]
-        exact_matches = self._unique_candidates(exact_matches)
-        alias_matches: list[dict[str, Any]] = []
-        if not exact_matches:
-            alias_matches = [
-                {**item, "_resolution_basis": "English alias"}
-                for item in self._search_entities(label)
-                if isinstance(item.get("id"), str)
-                and self._is_alias_match(item, label)
-            ]
-            alias_matches = self._unique_candidates(alias_matches)
-        matches = exact_matches or alias_matches
-        match_kind = "exact English-label" if exact_matches else "alias"
+        ])
+        if exact_matches:
+            resolved, issue = self._resolve_candidate_group(
+                exact_matches,
+                match_kind="exact English-label",
+                label=label,
+                relation=relation,
+                role=role,
+                country_qid=country_qid,
+                allow_alias_fallback=True,
+                search_results=search_results,
+            )
+            return resolved, issue
 
-        if not matches:
+        alias_matches = self._unique_candidates([
+            {**item, "_resolution_basis": "English alias"}
+            for item in search_results
+            if isinstance(item.get("id"), str)
+            and self._is_alias_match(item, label)
+        ])
+        if not alias_matches:
             return None, (
                 f"Wikidata returned no exact English-label or alias match "
                 f"for '{label}'; the entity could not be resolved."
             )
+        return self._resolve_candidate_group(
+            alias_matches,
+            match_kind="alias",
+            label=label,
+            relation=relation,
+            role=role,
+            country_qid=country_qid,
+            allow_alias_fallback=False,
+            search_results=search_results,
+        )
 
+    def _resolve_candidate_group(
+        self,
+        matches: list[dict[str, Any]],
+        *,
+        match_kind: str,
+        label: str,
+        relation: Optional[str],
+        role: str,
+        country_qid: Optional[str],
+        allow_alias_fallback: bool,
+        search_results: list[dict[str, Any]],
+    ) -> tuple[Optional[dict[str, Any]], str]:
         if len(matches) == 1:
             candidate = matches[0]
             status = self._candidate_type_status(candidate["id"], relation, role)
             if status == "INCOMPATIBLE":
+                if allow_alias_fallback:
+                    alias_matches = self._unique_candidates([
+                        {**item, "_resolution_basis": "English alias"}
+                        for item in search_results
+                        if isinstance(item.get("id"), str)
+                        and self._is_alias_match(item, label)
+                    ])
+                    if alias_matches:
+                        return self._resolve_candidate_group(
+                            alias_matches,
+                            match_kind="alias",
+                            label=label,
+                            relation=relation,
+                            role=role,
+                            country_qid=country_qid,
+                            allow_alias_fallback=False,
+                            search_results=search_results,
+                        )
                 return None, (
                     f"Wikidata's {match_kind} match for '{label}' is "
                     "incompatible with the expected entity type."
                 )
             if status == "UNKNOWN":
-                # A single candidate is not ambiguous, but its type evidence is
-                # incomplete.  Do not use it for an incorrect factual verdict.
-                if not exact_matches and alias_matches:
+                if match_kind == "alias":
                     return None, (
                         f"Wikidata found an alias-only match for '{label}', "
                         "but its entity type could not be established."
@@ -562,6 +661,40 @@ class WikidataClient:
         if len(compatible) == 1 and len(incompatible) == len(matches) - 1:
             return compatible[0], ""
 
+        if (
+            len(compatible) > 1
+            and not unknown
+            and country_qid
+            and self._expected_type_ids(relation, role) == self.CITY_TYPE_IDS
+        ):
+            country_matches = [
+                candidate
+                for candidate in compatible
+                if self._entity_has_country(candidate["id"], country_qid)
+            ]
+            if len(country_matches) == 1:
+                selected = dict(country_matches[0])
+                selected["_resolution_basis"] = (
+                    f"{selected.get('_resolution_basis', match_kind)} "
+                    f"with P17={country_qid} disambiguation"
+                )
+                return selected, ""
+            if len(country_matches) > 1:
+                core_city_matches = [
+                    candidate
+                    for candidate in country_matches
+                    if self._entity_matches_type_ids(
+                        candidate["id"], self.CORE_CITY_TYPE_IDS
+                    )
+                ]
+                if len(core_city_matches) == 1:
+                    selected = dict(core_city_matches[0])
+                    selected["_resolution_basis"] = (
+                        f"{selected.get('_resolution_basis', match_kind)} "
+                        f"with P17={country_qid} and core-city disambiguation"
+                    )
+                    return selected, ""
+
         if len(compatible) > 1:
             issue = (
                 f"Wikidata returned multiple {match_kind} matches "
@@ -577,6 +710,25 @@ class WikidataClient:
                 "type could not be established from P31/P279 evidence; "
                 "the entity remains ambiguous."
             )
+
+        if allow_alias_fallback:
+            alias_matches = self._unique_candidates([
+                {**item, "_resolution_basis": "English alias"}
+                for item in search_results
+                if isinstance(item.get("id"), str)
+                and self._is_alias_match(item, label)
+            ])
+            if alias_matches:
+                return self._resolve_candidate_group(
+                    alias_matches,
+                    match_kind="alias",
+                    label=label,
+                    relation=relation,
+                    role=role,
+                    country_qid=country_qid,
+                    allow_alias_fallback=False,
+                    search_results=search_results,
+                )
 
         return None, (
             f"Wikidata returned matches for '{label}', but every candidate "
@@ -999,7 +1151,7 @@ class WikidataClient:
                     err = payload["error"]
                     code = str(err.get("code", "unknown"))
                     info = str(err.get("info", "Wikidata API error"))
-                    if code == "maxlag" and attempt < self.max_retries:
+                    if code in self.TRANSIENT_API_ERROR_CODES and attempt < self.max_retries:
                         self.stats["retries"] += 1
                         delay = min(
                             5.0 * (2 ** attempt) + random.uniform(0.0, 1.0),
@@ -1137,6 +1289,49 @@ class WikidataClient:
             return label
         return "label unavailable"
 
+    def _entity_matches_type_ids(
+        self, entity_id: str, type_ids: set[str] | frozenset[str]
+    ) -> bool:
+        """Return True if entity_id is an instance/subclass of any class in type_ids."""
+        try:
+            entity = self._get_entity(entity_id)
+            claims = entity.get("claims")
+            if not isinstance(claims, dict) or "P31" not in claims:
+                return False
+            direct_classes = {
+                target
+                for statement in claims.get("P31", [])
+                if isinstance(statement, dict)
+                for target in [self._statement_target_id(statement)]
+                if isinstance(target, str)
+            }
+            if direct_classes.intersection(type_ids):
+                return True
+            classes, _ = self._collect_instance_and_subclass_ids(
+                entity_id, expected_ids=set(type_ids)
+            )
+            return bool(classes.intersection(type_ids))
+        except (KeyError, TypeError, ValueError):
+            return False
+
+    def _entity_has_country(self, entity_id: str, country_qid: str) -> bool:
+        """Return True if entity_id has an active P17 (country) claim for country_qid."""
+        try:
+            entity = self._get_entity(entity_id)
+        except (KeyError, TypeError, ValueError):
+            return False
+        claims = entity.get("claims")
+        if not isinstance(claims, dict):
+            return False
+        for statement in claims.get("P17", []):
+            if not isinstance(statement, dict):
+                continue
+            if self._has_restrictive_qualifiers(statement):
+                continue
+            if self._statement_target_id(statement) == country_qid:
+                return True
+        return False
+
     @classmethod
     def _has_restrictive_qualifiers(cls, statement: dict[str, Any]) -> bool:
         """Return True if qualifiers bound the statement's validity in time."""
@@ -1146,6 +1341,23 @@ class WikidataClient:
         if not isinstance(qualifiers, dict):
             return True
         return any(pid in qualifiers for pid in cls.RESTRICTIVE_QUALIFIER_IDS)
+
+    @classmethod
+    def _has_restrictive_refutation_qualifiers(
+        cls, statement: dict[str, Any]
+    ) -> bool:
+        """Return True if qualifiers prevent treating a mismatch as FACTUALLY_INCORRECT."""
+        qualifiers = statement.get("qualifiers")
+        if not qualifiers:
+            return False
+        if not isinstance(qualifiers, dict):
+            return True
+        if cls._has_restrictive_qualifiers(statement):
+            return True
+        return any(
+            pid not in cls.NON_RESTRICTIVE_REFUTATION_QUALIFIER_IDS
+            for pid in qualifiers
+        )
 
     @staticmethod
     def _statement_context(statement: dict[str, Any]) -> str:

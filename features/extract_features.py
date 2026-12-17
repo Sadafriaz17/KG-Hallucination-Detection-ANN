@@ -1,11 +1,19 @@
 
 import json
+import sys
 from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
 
 import pandas as pd
 
 from agents.source_verification.source_agent import SourceVerificationAgent
-from agents.factual_verification.factual_agent import FactualVerificationAgent
+from agents.factual_verification.factual_agent import (
+    FactualVerificationAgent,
+    WikidataClient,
+)
 from agents.graph_consistency.graph_consistency_agent import GraphConsistencyAgent
 
 
@@ -13,7 +21,6 @@ from agents.graph_consistency.graph_consistency_agent import GraphConsistencyAge
 # PATHS
 # =====================================================
 
-BASE_DIR = Path(__file__).resolve().parent
 DATASET_DIR = BASE_DIR / "dataset"
 
 OUTPUT_DIR = BASE_DIR / "outputs" / "feature_extraction"
@@ -112,20 +119,42 @@ print(f"Agent 1 completed: {len(agent1_results)} results")
 
 print("\nRunning Agent 2: Factual Verification...")
 
-agent2 = FactualVerificationAgent()
-
-agent2_results = agent2.run_batch(
-    triples,
-    save=False
+agent2_client = WikidataClient(
+    timeout=15.0,
+    min_request_interval=0.25,
+    maxlag=None,
 )
+agent2 = FactualVerificationAgent(client=agent2_client)
 
-agent2_results = [
-    convert_result(result) for result in agent2_results
-]
+existing_a2_path = OUTPUT_DIR / "factual_verification.json"
+reused_a2 = {}
+if existing_a2_path.exists():
+    with open(existing_a2_path, "r", encoding="utf-8") as file:
+        for item in json.load(file):
+            tid = item.get("triple_id")
+            status = item.get("evidence_status")
+            if tid and status not in ("API_ERROR", "RATE_LIMITED"):
+                reused_a2[tid] = item
+
+agent2_results = []
+reused_count = 0
+reverified_count = 0
+for triple in triples:
+    tid = triple["triple_id"]
+    if tid in reused_a2:
+        agent2_results.append(reused_a2[tid])
+        reused_count += 1
+    else:
+        agent2_results.append(convert_result(agent2.verify(triple)))
+        reverified_count += 1
 
 save_json(agent2_results, "factual_verification.json")
 
-print(f"Agent 2 completed: {len(agent2_results)} results")
+print(
+    f"Agent 2 completed: {len(agent2_results)} results "
+    f"(reused={reused_count}, re-verified={reverified_count})"
+)
+print(f"Agent 2 API stats: {agent2_client.stats}")
 
 
 # =====================================================

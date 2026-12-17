@@ -1,0 +1,722 @@
+[
+    {
+        "triple_id": "T0101",
+        "verdict": "FACTUALLY_CORRECT",
+        "confidence": 0.9,
+        "evidence": "Wikidata item Q843 (Pakistan; description: sovereign state in South Asia) has P36 (capital) statement for item Q1362 (Islamabad; description: capital city of Pakistan); rank=preferred, no qualifiers.",
+        "explanation": "Resolved 'Pakistan' to Q843 and 'Islamabad' to Q1362 using exact English label 'Pakistan' and exact English label with P17=Q843 disambiguation 'Islamabad'. The retrieved Wikidata statement directly matches the claim.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q843",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T0102",
+        "verdict": "FACTUALLY_CORRECT",
+        "confidence": 0.9,
+        "evidence": "Wikidata item Q843 (Pakistan; description: sovereign state in South Asia) has P38 (currency) statement for item Q188289 (Pakistani rupee; description: currency); rank=normal, qualifiers={\"P580\": [{\"datatype\": \"time\", \"datavalue\": {\"type\": \"time\", \"value\": {\"after\": 0, \"before\": 0, \"calendarmodel\": \"http://www.wikidata.org/entity/Q1985727\", \"precision\": 11, \"time\": \"+1949-03-01T00:00:00Z\", \"timezone\": 0}}, \"hash\": \"15d47097327177ba179c7d2796171a263a97bce8\", \"property\": \"P580\", \"snaktype\": \"value\"}]}.",
+        "explanation": "Resolved 'Pakistan' to Q843 and 'Pakistani rupee' to Q188289 using exact English label 'Pakistan' and exact English label 'Pakistani rupee'. The retrieved Wikidata statement directly matches the claim.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q843",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T0103",
+        "verdict": "FACTUALLY_CORRECT",
+        "confidence": 0.9,
+        "evidence": "Wikidata item Q843 (Pakistan; description: sovereign state in South Asia) has P13574 (most populous urban area) statement for item Q8660 (Karachi; description: provincial capital of Sindh, Pakistan); rank=normal, no qualifiers.",
+        "explanation": "Resolved 'Pakistan' to Q843 and 'Karachi' to Q8660 using exact English label 'Pakistan' and exact English label 'Karachi'. The retrieved Wikidata statement directly matches the claim.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q843",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T0104",
+        "verdict": "FACTUALLY_CORRECT",
+        "confidence": 0.9,
+        "evidence": "Wikidata item Q843 (Pakistan; description: sovereign state in South Asia) has P30 (continent) statement for item Q48 (Asia; description: part of terrestrial continent, mainly in the northeastern quadrant); rank=normal, no qualifiers.",
+        "explanation": "Resolved 'Pakistan' to Q843 and 'Asia' to Q48 using exact English label 'Pakistan' and exact English label 'Asia'. The retrieved Wikidata statement directly matches the claim.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q843",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T0105",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Lahore', and 2 are type-compatible; the entity is ambiguous.",
+        "evidence_source": "",
+        "evidence_status": "AMBIGUOUS_ENTITY"
+    },
+    {
+        "triple_id": "T0106",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "Wikidata item Q843 has P38 (currency) statement target(s) Q188289; queried object is Q80524. Retrieved statement context: target Q188289: rank=normal, qualifiers={\"P580\": [{\"datatype\": \"time\", \"datavalue\": {\"type\": \"time\", \"value\": {\"after\": 0, \"before\": 0, \"calendarmodel\": \"http://www.wikidata.org/entity/Q1985727\", \"precision\": 11, \"time\": \"+1949-03-01T00:00:00Z\", \"timezone\": 0}}, \"hash\": \"15d47097327177ba179c7d2796171a263a97bce8\", \"property\": \"P580\", \"snaktype\": \"value\"}]}",
+        "explanation": "Wikidata does not show the queried object among its currency values, but the retrieved statements do not justify concluding that the claim is false.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q843",
+        "evidence_status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+        "triple_id": "T0107",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Most popular food' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": "",
+        "evidence_status": "UNSUPPORTED_RELATION"
+    },
+    {
+        "triple_id": "T0108",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Friendliest city' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": "",
+        "evidence_status": "UNSUPPORTED_RELATION"
+    },
+    {
+        "triple_id": "T0201",
+        "verdict": "FACTUALLY_CORRECT",
+        "confidence": 0.9,
+        "evidence": "Wikidata item Q668 (India; description: country in South Asia) has P36 (capital) statement for item Q987 (New Delhi; description: capital city of India); rank=normal, no qualifiers.",
+        "explanation": "Resolved 'India' to Q668 and 'New Delhi' to Q987 using exact English label 'India' and exact English label with P17=Q668 disambiguation 'New Delhi'. The retrieved Wikidata statement directly matches the claim.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q668",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T0202",
+        "verdict": "FACTUALLY_CORRECT",
+        "confidence": 0.9,
+        "evidence": "Wikidata item Q668 (India; description: country in South Asia) has P38 (currency) statement for item Q80524 (Indian rupee; description: official currency of the Republic of India); rank=normal, no qualifiers.",
+        "explanation": "Resolved 'India' to Q668 and 'Indian rupee' to Q80524 using exact English label 'India' and exact English label 'Indian rupee'. The retrieved Wikidata statement directly matches the claim.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q668",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T0203",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "Wikidata item Q668 has P13574 (most populous urban area) statement target(s) Q1353; queried object is Q1156. Retrieved statement context: target Q1353: rank=normal, no qualifiers",
+        "explanation": "Wikidata does not show the queried object among its most populous urban area values, but the retrieved statements do not justify concluding that the claim is false.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q668",
+        "evidence_status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+        "triple_id": "T0204",
+        "verdict": "FACTUALLY_CORRECT",
+        "confidence": 0.9,
+        "evidence": "Wikidata item Q668 (India; description: country in South Asia) has P30 (continent) statement for item Q48 (Asia; description: part of terrestrial continent, mainly in the northeastern quadrant); rank=normal, no qualifiers.",
+        "explanation": "Resolved 'India' to Q668 and 'Asia' to Q48 using exact English label 'India' and exact English label 'Asia'. The retrieved Wikidata statement directly matches the claim.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q668",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T0205",
+        "verdict": "FACTUALLY_INCORRECT",
+        "confidence": 0.8,
+        "evidence": "Wikidata item Q668 has P36 (capital) statement target(s) Q987; queried object is Q1348. Retrieved statement context: target Q987: rank=normal, no qualifiers",
+        "explanation": "Wikidata records a single active capital value that differs from the queried object.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q668",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T0206",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "Wikidata item Q668 has P38 (currency) statement target(s) Q80524; queried object is Q188289. Retrieved statement context: target Q80524: rank=normal, no qualifiers",
+        "explanation": "Wikidata does not show the queried object among its currency values, but the retrieved statements do not justify concluding that the claim is false.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q668",
+        "evidence_status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+        "triple_id": "T0207",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Most popular food' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": "",
+        "evidence_status": "UNSUPPORTED_RELATION"
+    },
+    {
+        "triple_id": "T0208",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Friendliest city' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": "",
+        "evidence_status": "UNSUPPORTED_RELATION"
+    },
+    {
+        "triple_id": "T0301",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned matches for 'China', but every candidate was incompatible with the expected entity type.",
+        "evidence_source": "",
+        "evidence_status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+        "triple_id": "T0302",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned matches for 'China', but every candidate was incompatible with the expected entity type.",
+        "evidence_source": "",
+        "evidence_status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+        "triple_id": "T0303",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned matches for 'China', but every candidate was incompatible with the expected entity type.",
+        "evidence_source": "",
+        "evidence_status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+        "triple_id": "T0304",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned matches for 'China', but every candidate was incompatible with the expected entity type.",
+        "evidence_source": "",
+        "evidence_status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+        "triple_id": "T0305",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned matches for 'China', but every candidate was incompatible with the expected entity type.",
+        "evidence_source": "",
+        "evidence_status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+        "triple_id": "T0306",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned matches for 'China', but every candidate was incompatible with the expected entity type.",
+        "evidence_source": "",
+        "evidence_status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+        "triple_id": "T0307",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Most popular food' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": "",
+        "evidence_status": "UNSUPPORTED_RELATION"
+    },
+    {
+        "triple_id": "T0308",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Friendliest city' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": "",
+        "evidence_status": "UNSUPPORTED_RELATION"
+    },
+    {
+        "triple_id": "T0401",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Tokyo', and 2 are type-compatible; the entity is ambiguous.",
+        "evidence_source": "",
+        "evidence_status": "AMBIGUOUS_ENTITY"
+    },
+    {
+        "triple_id": "T0402",
+        "verdict": "FACTUALLY_CORRECT",
+        "confidence": 0.9,
+        "evidence": "Wikidata item Q17 (Japan; description: island country in East Asia) has P38 (currency) statement for item Q8146 (yen; description: official currency of Japan); rank=normal, no qualifiers.",
+        "explanation": "Resolved 'Japan' to Q17 and 'Japanese yen' to Q8146 using exact English label 'Japan' and English alias 'yen'. The retrieved Wikidata statement directly matches the claim.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q17",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T0403",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Tokyo', and 2 are type-compatible; the entity is ambiguous.",
+        "evidence_source": "",
+        "evidence_status": "AMBIGUOUS_ENTITY"
+    },
+    {
+        "triple_id": "T0404",
+        "verdict": "FACTUALLY_CORRECT",
+        "confidence": 0.9,
+        "evidence": "Wikidata item Q17 (Japan; description: island country in East Asia) has P30 (continent) statement for item Q48 (Asia; description: part of terrestrial continent, mainly in the northeastern quadrant); rank=normal, no qualifiers.",
+        "explanation": "Resolved 'Japan' to Q17 and 'Asia' to Q48 using exact English label 'Japan' and exact English label 'Asia'. The retrieved Wikidata statement directly matches the claim.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q17",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T0405",
+        "verdict": "FACTUALLY_INCORRECT",
+        "confidence": 0.8,
+        "evidence": "Wikidata item Q17 has P36 (capital) statement target(s) Q1490; queried object is Q35765. Retrieved statement context: target Q1490: rank=preferred, qualifiers={\"P5102\": [{\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q712144\", \"numeric-id\": 712144}}, \"hash\": \"670e4147d2cba75d1a76e1ae4936599e9a69ac33\", \"property\": \"P5102\", \"snaktype\": \"value\"}], \"P580\": [{\"datatype\": \"time\", \"datavalue\": {\"type\": \"time\", \"value\": {\"after\": 0, \"before\": 0, \"calendarmodel\": \"http://www.wikidata.org/entity/Q1985727\", \"precision\": 9, \"time\": \"+1943-00-00T00:00:00Z\", \"timezone\": 0}}, \"hash\": \"75aa44369271a4d72d42310ffae117c3176f9318\", \"property\": \"P580\", \"snaktype\": \"value\"}], \"P805\": [{\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q1025961\", \"numeric-id\": 1025961}}, \"hash\": \"2937e330594e9f1dbd34f1ae99402f6201791ac9\", \"property\": \"P805\", \"snaktype\": \"value\"}]}",
+        "explanation": "Wikidata records a single active capital value that differs from the queried object.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q17",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T0406",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata found an exact match for 'Chinese yuan', but its entity type could not be established from P31/P279 evidence.",
+        "evidence_source": "",
+        "evidence_status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+        "triple_id": "T0407",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Most popular food' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": "",
+        "evidence_status": "UNSUPPORTED_RELATION"
+    },
+    {
+        "triple_id": "T0408",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Friendliest city' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": "",
+        "evidence_status": "UNSUPPORTED_RELATION"
+    },
+    {
+        "triple_id": "T0501",
+        "verdict": "FACTUALLY_CORRECT",
+        "confidence": 0.9,
+        "evidence": "Wikidata item Q142 (France; description: country in Western Europe and other continents (through its overseas territories in America, Africa and Oceania)) has P36 (capital) statement for item Q90 (Paris; description: capital and most populous city in France); rank=preferred, qualifiers={\"P1264\": [{\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q58296\", \"numeric-id\": 58296}}, \"hash\": \"87d434bf780a140b36e14bf658f2dad919255a93\", \"property\": \"P1264\", \"snaktype\": \"value\"}, {\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q71084\", \"numeric-id\": 71084}}, \"hash\": \"79ab13a8f55d6fc6c284514fd2b6c4e8fd65681b\", \"property\": \"P1264\", \"snaktype\": \"value\"}, {\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q58202\", \"numeric-id\": 58202}}, \"hash\": \"cb311f300b9fc735bda33d39899fe7ad865f35c1\", \"property\": \"P1264\", \"snaktype\": \"value\"}, {\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q58326\", \"numeric-id\": 58326}}, \"hash\": \"b8b3bd6ec178961fa1491c72c71be8a7ed2e958e\", \"property\": \"P1264\", \"snaktype\": \"value\"}, {\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q71092\", \"numeric-id\": 71092}}, \"hash\": \"37e338d692f8772484ef348949a841e27da77daf\", \"property\": \"P1264\", \"snaktype\": \"value\"}, {\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q70802\", \"numeric-id\": 70802}}, \"hash\": \"4739f332336b2e2ef3f6da91a8f1a2b01f0fbf68\", \"property\": \"P1264\", \"snaktype\": \"value\"}, {\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q69808\", \"numeric-id\": 69808}}, \"hash\": \"972fc2c97f789db24c0557ce58f74302c2eb7c33\", \"property\": \"P1264\", \"snaktype\": \"value\"}, {\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q2985550\", \"numeric-id\": 2985550}}, \"hash\": \"d49465ba11e3a92486de6afbf7c299c1b9625063\", \"property\": \"P1264\", \"snaktype\": \"value\"}, {\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q2367720\", \"numeric-id\": 2367720}}, \"hash\": \"492807aeffb55c3f86cf161614ba31be61dadd1f\", \"property\": \"P1264\", \"snaktype\": \"value\"}, {\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q565213\", \"numeric-id\": 565213}}, \"hash\": \"507bb4fb1ce3b6509b407893aa2686db50b6f47a\", \"property\": \"P1264\", \"snaktype\": \"value\"}, {\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q783684\", \"numeric-id\": 783684}}, \"hash\": \"c824968165cb0dcf82969f5c682bc0fc9f2c84bb\", \"property\": \"P1264\", \"snaktype\": \"value\"}, {\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q69829\", \"numeric-id\": 69829}}, \"hash\": \"839674198f565684565f17c99da92623b535e911\", \"property\": \"P1264\", \"snaktype\": \"value\"}, {\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q200686\", \"numeric-id\": 200686}}, \"hash\": \"6b08cded4d1b5f6566a7dcf235aeadff87524c3c\", \"property\": \"P1264\", \"snaktype\": \"value\"}], \"P5102\": [{\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q29509043\", \"numeric-id\": 29509043}}, \"hash\": \"45176e404760da7cf21f3227d26ddf382179ec74\", \"property\": \"P5102\", \"snaktype\": \"value\"}, {\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q132555\", \"numeric-id\": 132555}}, \"hash\": \"0bfd6ffbc9c43a01a4bd84e559078dac82a020c7\", \"property\": \"P5102\", \"snaktype\": \"value\"}], \"P580\": [{\"datatype\": \"time\", \"datavalue\": {\"type\": \"time\", \"value\": {\"after\": 0, \"before\": 0, \"calendarmodel\": \"http://www.wikidata.org/entity/Q1985727\", \"precision\": 11, \"time\": \"+1789-10-05T00:00:00Z\", \"timezone\": 0}}, \"hash\": \"231331609b4882f3c04e099ed7a1f1308d488cea\", \"property\": \"P580\", \"snaktype\": \"value\"}], \"P828\": [{\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q1151917\", \"numeric-id\": 1151917}}, \"hash\": \"70642752ecbe932585359114f15c66f0115c8bee\", \"property\": \"P828\", \"snaktype\": \"value\"}]}.",
+        "explanation": "Resolved 'France' to Q142 and 'Paris' to Q90 using exact English label 'France' and exact English label with P17=Q142 disambiguation 'Paris'. The retrieved Wikidata statement directly matches the claim.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q142",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T0502",
+        "verdict": "FACTUALLY_CORRECT",
+        "confidence": 0.9,
+        "evidence": "Wikidata item Q142 (France; description: country in Western Europe and other continents (through its overseas territories in America, Africa and Oceania)) has P38 (currency) statement for item Q4916 (euro; description: currency of most countries in the European Union); rank=preferred, qualifiers={\"P580\": [{\"datatype\": \"time\", \"datavalue\": {\"type\": \"time\", \"value\": {\"after\": 0, \"before\": 0, \"calendarmodel\": \"http://www.wikidata.org/entity/Q1985727\", \"precision\": 11, \"time\": \"+1999-01-01T00:00:00Z\", \"timezone\": 0}}, \"hash\": \"95b5f8757e8297bbca8f42b215a79ac44f5bac0a\", \"property\": \"P580\", \"snaktype\": \"value\"}]}.",
+        "explanation": "Resolved 'France' to Q142 and 'euro' to Q4916 using exact English label 'France' and exact English label 'euro'. The retrieved Wikidata statement directly matches the claim.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q142",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T0503",
+        "verdict": "FACTUALLY_CORRECT",
+        "confidence": 0.9,
+        "evidence": "Wikidata item Q142 (France; description: country in Western Europe and other continents (through its overseas territories in America, Africa and Oceania)) has P13574 (most populous urban area) statement for item Q90 (Paris; description: capital and most populous city in France); rank=normal, no qualifiers.",
+        "explanation": "Resolved 'France' to Q142 and 'Paris' to Q90 using exact English label 'France' and exact English label with P17=Q142 disambiguation 'Paris'. The retrieved Wikidata statement directly matches the claim.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q142",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T0504",
+        "verdict": "FACTUALLY_CORRECT",
+        "confidence": 0.9,
+        "evidence": "Wikidata item Q142 (France; description: country in Western Europe and other continents (through its overseas territories in America, Africa and Oceania)) has P30 (continent) statement for item Q46 (Europe; description: terrestrial continent located in north-western Eurasia); rank=preferred, qualifiers={\"P518\": [{\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q212429\", \"numeric-id\": 212429}}, \"hash\": \"142f9123bbdd916b90c81612bfe1b73ea88f6360\", \"property\": \"P518\", \"snaktype\": \"value\"}]}.",
+        "explanation": "Resolved 'France' to Q142 and 'Europe' to Q46 using exact English label 'France' and exact English label 'Europe'. The retrieved Wikidata statement directly matches the claim.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q142",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T0505",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "Wikidata item Q142 has P36 (capital) statement target(s) Q90; queried object is Q456. Retrieved statement context: target Q90: rank=preferred, qualifiers={\"P1264\": [{\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q58296\", \"numeric-id\": 58296}}, \"hash\": \"87d434bf780a140b36e14bf658f2dad919255a93\", \"property\": \"P1264\", \"snaktype\": \"value\"}, {\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q71084\", \"numeric-id\": 71084}}, \"hash\": \"79ab13a8f55d6fc6c284514fd2b6c4e8fd65681b\", \"property\": \"P1264\", \"snaktype\": \"value\"}, {\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q58202\", \"numeric-id\": 58202}}, \"hash\": \"cb311f300b9fc735bda33d39899fe7ad865f35c1\", \"property\": \"P1264\", \"snaktype\": \"value\"}, {\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q58326\", \"numeric-id\": 58326}}, \"hash\": \"b8b3bd6ec178961fa1491c72c71be8a7ed2e958e\", \"property\": \"P1264\", \"snaktype\": \"value\"}, {\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q71092\", \"numeric-id\": 71092}}, \"hash\": \"37e338d692f8772484ef348949a841e27da77daf\", \"property\": \"P1264\", \"snaktype\": \"value\"}, {\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q70802\", \"numeric-id\": 70802}}, \"hash\": \"4739f332336b2e2ef3f6da91a8f1a2b01f0fbf68\", \"property\": \"P1264\", \"snaktype\": \"value\"}, {\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q69808\", \"numeric-id\": 69808}}, \"hash\": \"972fc2c97f789db24c0557ce58f74302c2eb7c33\", \"property\": \"P1264\", \"snaktype\": \"value\"}, {\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q2985550\", \"numeric-id\": 2985550}}, \"hash\": \"d49465ba11e3a92486de6afbf7c299c1b9625063\", \"property\": \"P1264\", \"snaktype\": \"value\"}, {\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q2367720\", \"numeric-id\": 2367720}}, \"hash\": \"492807aeffb55c3f86cf161614ba31be61dadd1f\", \"property\": \"P1264\", \"snaktype\": \"value\"}, {\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q565213\", \"numeric-id\": 565213}}, \"hash\": \"507bb4fb1ce3b6509b407893aa2686db50b6f47a\", \"property\": \"P1264\", \"snaktype\": \"value\"}, {\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q783684\", \"numeric-id\": 783684}}, \"hash\": \"c824968165cb0dcf82969f5c682bc0fc9f2c84bb\", \"property\": \"P1264\", \"snaktype\": \"value\"}, {\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q69829\", \"numeric-id\": 69829}}, \"hash\": \"839674198f565684565f17c99da92623b535e911\", \"property\": \"P1264\", \"snaktype\": \"value\"}, {\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q200686\", \"numeric-id\": 200686}}, \"hash\": \"6b08cded4d1b5f6566a7dcf235aeadff87524c3c\", \"property\": \"P1264\", \"snaktype\": \"value\"}], \"P5102\": [{\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q29509043\", \"numeric-id\": 29509043}}, \"hash\": \"45176e404760da7cf21f3227d26ddf382179ec74\", \"property\": \"P5102\", \"snaktype\": \"value\"}, {\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q132555\", \"numeric-id\": 132555}}, \"hash\": \"0bfd6ffbc9c43a01a4bd84e559078dac82a020c7\", \"property\": \"P5102\", \"snaktype\": \"value\"}], \"P580\": [{\"datatype\": \"time\", \"datavalue\": {\"type\": \"time\", \"value\": {\"after\": 0, \"before\": 0, \"calendarmodel\": \"http://www.wikidata.org/entity/Q1985727\", \"precision\": 11, \"time\": \"+1789-10-05T00:00:00Z\", \"timezone\": 0}}, \"hash\": \"231331609b4882f3c04e099ed7a1f1308d488cea\", \"property\": \"P580\", \"snaktype\": \"value\"}], \"P828\": [{\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q1151917\", \"numeric-id\": 1151917}}, \"hash\": \"70642752ecbe932585359114f15c66f0115c8bee\", \"property\": \"P828\", \"snaktype\": \"value\"}]}",
+        "explanation": "Wikidata does not show the queried object among its capital values, but the retrieved statements do not justify concluding that the claim is false.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q142",
+        "evidence_status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+        "triple_id": "T0506",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "Wikidata item Q142 has P38 (currency) statement target(s) Q4916, Q214393; queried object is Q25224. Retrieved statement context: target Q4916: rank=preferred, qualifiers={\"P580\": [{\"datatype\": \"time\", \"datavalue\": {\"type\": \"time\", \"value\": {\"after\": 0, \"before\": 0, \"calendarmodel\": \"http://www.wikidata.org/entity/Q1985727\", \"precision\": 11, \"time\": \"+1999-01-01T00:00:00Z\", \"timezone\": 0}}, \"hash\": \"95b5f8757e8297bbca8f42b215a79ac44f5bac0a\", \"property\": \"P580\", \"snaktype\": \"value\"}]}; target Q214393: rank=preferred, qualifiers={\"P518\": [{\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q33788\", \"numeric-id\": 33788}}, \"hash\": \"45a7d28035f242663e5fd4a5552586e65a811798\", \"property\": \"P518\", \"snaktype\": \"value\"}, {\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q30971\", \"numeric-id\": 30971}}, \"hash\": \"1981a9c6adb39125f70e29dd14e6f130ef976e58\", \"property\": \"P518\", \"snaktype\": \"value\"}, {\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q35555\", \"numeric-id\": 35555}}, \"hash\": \"d3ce322886bccc69af92238d1c2c97a01707b8db\", \"property\": \"P518\", \"snaktype\": \"value\"}], \"P580\": [{\"datatype\": \"time\", \"datavalue\": {\"type\": \"time\", \"value\": {\"after\": 0, \"before\": 0, \"calendarmodel\": \"http://www.wikidata.org/entity/Q1985727\", \"precision\": 10, \"time\": \"+1945-12-00T00:00:00Z\", \"timezone\": 0}}, \"hash\": \"2bbeb940f906224ed5ec53c8a544527453e4370d\", \"property\": \"P580\", \"snaktype\": \"value\"}]}",
+        "explanation": "Wikidata does not show the queried object among its currency values, but the retrieved statements do not justify concluding that the claim is false.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q142",
+        "evidence_status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+        "triple_id": "T0507",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Most popular food' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": "",
+        "evidence_status": "UNSUPPORTED_RELATION"
+    },
+    {
+        "triple_id": "T0508",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Friendliest city' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": "",
+        "evidence_status": "UNSUPPORTED_RELATION"
+    },
+    {
+        "triple_id": "T0601",
+        "verdict": "FACTUALLY_CORRECT",
+        "confidence": 0.9,
+        "evidence": "Wikidata item Q183 (Germany; description: country in Central Europe) has P36 (capital) statement for item Q64 (Berlin; description: federated state, capital and largest city of Germany); rank=preferred, qualifiers={\"P518\": [{\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q129319315\", \"numeric-id\": 129319315}}, \"hash\": \"096af67e19b78a78d6476b5828245b29e2d7f8d1\", \"property\": \"P518\", \"snaktype\": \"value\"}], \"P580\": [{\"datatype\": \"time\", \"datavalue\": {\"type\": \"time\", \"value\": {\"after\": 0, \"before\": 0, \"calendarmodel\": \"http://www.wikidata.org/entity/Q1985727\", \"precision\": 11, \"time\": \"+1990-10-03T00:00:00Z\", \"timezone\": 0}}, \"hash\": \"13eff71ba054ad192e12acddfd4ee6725bc28ba9\", \"property\": \"P580\", \"snaktype\": \"value\"}]}; rank=preferred, qualifiers={\"P518\": [{\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q1901835\", \"numeric-id\": 1901835}}, \"hash\": \"59606c44b30a347409bfee90f7e92f0b5b463971\", \"property\": \"P518\", \"snaktype\": \"value\"}], \"P580\": [{\"datatype\": \"time\", \"datavalue\": {\"type\": \"time\", \"value\": {\"after\": 0, \"before\": 0, \"calendarmodel\": \"http://www.wikidata.org/entity/Q1985727\", \"precision\": 9, \"time\": \"+1999-00-00T00:00:00Z\", \"timezone\": 0}}, \"hash\": \"1ad6a2e53783f18115d7c4804fcb7a638f669f49\", \"property\": \"P580\", \"snaktype\": \"value\"}]}.",
+        "explanation": "Resolved 'Germany' to Q183 and 'Berlin' to Q64 using exact English label 'Germany' and exact English label with P17=Q183 disambiguation 'Berlin'. The retrieved Wikidata statement directly matches the claim.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q183",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T0602",
+        "verdict": "FACTUALLY_CORRECT",
+        "confidence": 0.9,
+        "evidence": "Wikidata item Q183 (Germany; description: country in Central Europe) has P38 (currency) statement for item Q4916 (euro; description: currency of most countries in the European Union); rank=preferred, qualifiers={\"P580\": [{\"datatype\": \"time\", \"datavalue\": {\"type\": \"time\", \"value\": {\"after\": 0, \"before\": 0, \"calendarmodel\": \"http://www.wikidata.org/entity/Q1985727\", \"precision\": 11, \"time\": \"+2002-01-01T00:00:00Z\", \"timezone\": 0}}, \"hash\": \"b4cfc85c9bf458c139032ce8701047a4e3ae8a81\", \"property\": \"P580\", \"snaktype\": \"value\"}], \"P7452\": [{\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q71536244\", \"numeric-id\": 71536244}}, \"hash\": \"22ea48be6d30f4e44b5aba1bfaf4eca5c8cc4a56\", \"property\": \"P7452\", \"snaktype\": \"value\"}]}.",
+        "explanation": "Resolved 'Germany' to Q183 and 'euro' to Q4916 using exact English label 'Germany' and exact English label 'euro'. The retrieved Wikidata statement directly matches the claim.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q183",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T0603",
+        "verdict": "FACTUALLY_CORRECT",
+        "confidence": 0.9,
+        "evidence": "Wikidata item Q183 (Germany; description: country in Central Europe) has P13574 (most populous urban area) statement for item Q64 (Berlin; description: federated state, capital and largest city of Germany); rank=normal, no qualifiers.",
+        "explanation": "Resolved 'Germany' to Q183 and 'Berlin' to Q64 using exact English label 'Germany' and exact English label with P17=Q183 disambiguation 'Berlin'. The retrieved Wikidata statement directly matches the claim.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q183",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T0604",
+        "verdict": "FACTUALLY_CORRECT",
+        "confidence": 0.9,
+        "evidence": "Wikidata item Q183 (Germany; description: country in Central Europe) has P30 (continent) statement for item Q46 (Europe; description: terrestrial continent located in north-western Eurasia); rank=normal, no qualifiers.",
+        "explanation": "Resolved 'Germany' to Q183 and 'Europe' to Q46 using exact English label 'Germany' and exact English label 'Europe'. The retrieved Wikidata statement directly matches the claim.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q183",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T0605",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "Wikidata item Q183 has P36 (capital) statement target(s) Q64, Q64; queried object is Q1055. Retrieved statement context: target Q64: rank=preferred, qualifiers={\"P518\": [{\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q129319315\", \"numeric-id\": 129319315}}, \"hash\": \"096af67e19b78a78d6476b5828245b29e2d7f8d1\", \"property\": \"P518\", \"snaktype\": \"value\"}], \"P580\": [{\"datatype\": \"time\", \"datavalue\": {\"type\": \"time\", \"value\": {\"after\": 0, \"before\": 0, \"calendarmodel\": \"http://www.wikidata.org/entity/Q1985727\", \"precision\": 11, \"time\": \"+1990-10-03T00:00:00Z\", \"timezone\": 0}}, \"hash\": \"13eff71ba054ad192e12acddfd4ee6725bc28ba9\", \"property\": \"P580\", \"snaktype\": \"value\"}]}; target Q64: rank=preferred, qualifiers={\"P518\": [{\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q1901835\", \"numeric-id\": 1901835}}, \"hash\": \"59606c44b30a347409bfee90f7e92f0b5b463971\", \"property\": \"P518\", \"snaktype\": \"value\"}], \"P580\": [{\"datatype\": \"time\", \"datavalue\": {\"type\": \"time\", \"value\": {\"after\": 0, \"before\": 0, \"calendarmodel\": \"http://www.wikidata.org/entity/Q1985727\", \"precision\": 9, \"time\": \"+1999-00-00T00:00:00Z\", \"timezone\": 0}}, \"hash\": \"1ad6a2e53783f18115d7c4804fcb7a638f669f49\", \"property\": \"P580\", \"snaktype\": \"value\"}]}",
+        "explanation": "Wikidata does not show the queried object among its capital values, but the retrieved statements do not justify concluding that the claim is false.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q183",
+        "evidence_status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+        "triple_id": "T0606",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "Wikidata item Q183 has P38 (currency) statement target(s) Q4916; queried object is Q25344. Retrieved statement context: target Q4916: rank=preferred, qualifiers={\"P580\": [{\"datatype\": \"time\", \"datavalue\": {\"type\": \"time\", \"value\": {\"after\": 0, \"before\": 0, \"calendarmodel\": \"http://www.wikidata.org/entity/Q1985727\", \"precision\": 11, \"time\": \"+2002-01-01T00:00:00Z\", \"timezone\": 0}}, \"hash\": \"b4cfc85c9bf458c139032ce8701047a4e3ae8a81\", \"property\": \"P580\", \"snaktype\": \"value\"}], \"P7452\": [{\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q71536244\", \"numeric-id\": 71536244}}, \"hash\": \"22ea48be6d30f4e44b5aba1bfaf4eca5c8cc4a56\", \"property\": \"P7452\", \"snaktype\": \"value\"}]}",
+        "explanation": "Wikidata does not show the queried object among its currency values, but the retrieved statements do not justify concluding that the claim is false.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q183",
+        "evidence_status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+        "triple_id": "T0607",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Most popular food' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": "",
+        "evidence_status": "UNSUPPORTED_RELATION"
+    },
+    {
+        "triple_id": "T0608",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Friendliest city' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": "",
+        "evidence_status": "UNSUPPORTED_RELATION"
+    },
+    {
+        "triple_id": "T0701",
+        "verdict": "FACTUALLY_CORRECT",
+        "confidence": 0.9,
+        "evidence": "Wikidata item Q38 (Italy; description: country in southern Europe) has P36 (capital) statement for item Q220 (Rome; description: capital and largest city of Italy); rank=preferred, qualifiers={\"P580\": [{\"datatype\": \"time\", \"datavalue\": {\"type\": \"time\", \"value\": {\"after\": 0, \"before\": 0, \"calendarmodel\": \"http://www.wikidata.org/entity/Q1985727\", \"precision\": 11, \"time\": \"+1946-06-02T00:00:00Z\", \"timezone\": 0}}, \"hash\": \"7057b277d945526d8dfd52b78cf68fc56b306c54\", \"property\": \"P580\", \"snaktype\": \"value\"}]}.",
+        "explanation": "Resolved 'Italy' to Q38 and 'Rome' to Q220 using exact English label 'Italy' and exact English label with P17=Q38 disambiguation 'Rome'. The retrieved Wikidata statement directly matches the claim.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q38",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T0702",
+        "verdict": "FACTUALLY_CORRECT",
+        "confidence": 0.9,
+        "evidence": "Wikidata item Q38 (Italy; description: country in southern Europe) has P38 (currency) statement for item Q4916 (euro; description: currency of most countries in the European Union); rank=preferred, qualifiers={\"P580\": [{\"datatype\": \"time\", \"datavalue\": {\"type\": \"time\", \"value\": {\"after\": 0, \"before\": 0, \"calendarmodel\": \"http://www.wikidata.org/entity/Q1985727\", \"precision\": 11, \"time\": \"+2002-01-01T00:00:00Z\", \"timezone\": 0}}, \"hash\": \"b4cfc85c9bf458c139032ce8701047a4e3ae8a81\", \"property\": \"P580\", \"snaktype\": \"value\"}]}.",
+        "explanation": "Resolved 'Italy' to Q38 and 'euro' to Q4916 using exact English label 'Italy' and exact English label 'euro'. The retrieved Wikidata statement directly matches the claim.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q38",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T0703",
+        "verdict": "FACTUALLY_CORRECT",
+        "confidence": 0.9,
+        "evidence": "Wikidata item Q38 (Italy; description: country in southern Europe) has P13574 (most populous urban area) statement for item Q220 (Rome; description: capital and largest city of Italy); rank=normal, no qualifiers.",
+        "explanation": "Resolved 'Italy' to Q38 and 'Rome' to Q220 using exact English label 'Italy' and exact English label with P17=Q38 disambiguation 'Rome'. The retrieved Wikidata statement directly matches the claim.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q38",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T0704",
+        "verdict": "FACTUALLY_CORRECT",
+        "confidence": 0.9,
+        "evidence": "Wikidata item Q38 (Italy; description: country in southern Europe) has P30 (continent) statement for item Q46 (Europe; description: terrestrial continent located in north-western Eurasia); rank=preferred, no qualifiers.",
+        "explanation": "Resolved 'Italy' to Q38 and 'Europe' to Q46 using exact English label 'Italy' and exact English label 'Europe'. The retrieved Wikidata statement directly matches the claim.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q38",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T0705",
+        "verdict": "FACTUALLY_INCORRECT",
+        "confidence": 0.8,
+        "evidence": "Wikidata item Q38 has P36 (capital) statement target(s) Q220; queried object is Q490. Retrieved statement context: target Q220: rank=preferred, qualifiers={\"P580\": [{\"datatype\": \"time\", \"datavalue\": {\"type\": \"time\", \"value\": {\"after\": 0, \"before\": 0, \"calendarmodel\": \"http://www.wikidata.org/entity/Q1985727\", \"precision\": 11, \"time\": \"+1946-06-02T00:00:00Z\", \"timezone\": 0}}, \"hash\": \"7057b277d945526d8dfd52b78cf68fc56b306c54\", \"property\": \"P580\", \"snaktype\": \"value\"}]}",
+        "explanation": "Wikidata records a single active capital value that differs from the queried object.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q38",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T0706",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "Wikidata item Q38 has P38 (currency) statement target(s) Q4916; queried object is Q184172. Retrieved statement context: target Q4916: rank=preferred, qualifiers={\"P580\": [{\"datatype\": \"time\", \"datavalue\": {\"type\": \"time\", \"value\": {\"after\": 0, \"before\": 0, \"calendarmodel\": \"http://www.wikidata.org/entity/Q1985727\", \"precision\": 11, \"time\": \"+2002-01-01T00:00:00Z\", \"timezone\": 0}}, \"hash\": \"b4cfc85c9bf458c139032ce8701047a4e3ae8a81\", \"property\": \"P580\", \"snaktype\": \"value\"}]}",
+        "explanation": "Wikidata does not show the queried object among its currency values, but the retrieved statements do not justify concluding that the claim is false.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q38",
+        "evidence_status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+        "triple_id": "T0707",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Most popular food' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": "",
+        "evidence_status": "UNSUPPORTED_RELATION"
+    },
+    {
+        "triple_id": "T0708",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Friendliest city' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": "",
+        "evidence_status": "UNSUPPORTED_RELATION"
+    },
+    {
+        "triple_id": "T0801",
+        "verdict": "FACTUALLY_CORRECT",
+        "confidence": 0.9,
+        "evidence": "Wikidata item Q16 (Canada; description: country in North America) has P36 (capital) statement for item Q1930 (Ottawa; description: capital city of Canada); rank=normal, qualifiers={\"P580\": [{\"datatype\": \"time\", \"datavalue\": {\"type\": \"time\", \"value\": {\"after\": 0, \"before\": 0, \"calendarmodel\": \"http://www.wikidata.org/entity/Q1985727\", \"precision\": 11, \"time\": \"+1867-05-15T00:00:00Z\", \"timezone\": 0}}, \"hash\": \"13a01144ca49c9b78cb81de2c22227f336f47767\", \"property\": \"P580\", \"snaktype\": \"value\"}]}.",
+        "explanation": "Resolved 'Canada' to Q16 and 'Ottawa' to Q1930 using exact English label 'Canada' and exact English label with P17=Q16 disambiguation 'Ottawa'. The retrieved Wikidata statement directly matches the claim.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q16",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T0802",
+        "verdict": "FACTUALLY_CORRECT",
+        "confidence": 0.9,
+        "evidence": "Wikidata item Q16 (Canada; description: country in North America) has P38 (currency) statement for item Q1104069 (Canadian dollar; description: currency of Canada); rank=normal, no qualifiers.",
+        "explanation": "Resolved 'Canada' to Q16 and 'Canadian dollar' to Q1104069 using exact English label 'Canada' and exact English label 'Canadian dollar'. The retrieved Wikidata statement directly matches the claim.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q16",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T0803",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The retrieved Wikidata item has no usable most populous urban area statement (P13574); absence of a statement is not evidence that the claim is false.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q16",
+        "evidence_status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+        "triple_id": "T0804",
+        "verdict": "FACTUALLY_CORRECT",
+        "confidence": 0.9,
+        "evidence": "Wikidata item Q16 (Canada; description: country in North America) has P30 (continent) statement for item Q49 (North America; description: continent in the Americas); rank=normal, no qualifiers.",
+        "explanation": "Resolved 'Canada' to Q16 and 'North America' to Q49 using exact English label 'Canada' and exact English label 'North America'. The retrieved Wikidata statement directly matches the claim.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q16",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T0805",
+        "verdict": "FACTUALLY_INCORRECT",
+        "confidence": 0.8,
+        "evidence": "Wikidata item Q16 has P36 (capital) statement target(s) Q1930; queried object is Q340. Retrieved statement context: target Q1930: rank=normal, qualifiers={\"P580\": [{\"datatype\": \"time\", \"datavalue\": {\"type\": \"time\", \"value\": {\"after\": 0, \"before\": 0, \"calendarmodel\": \"http://www.wikidata.org/entity/Q1985727\", \"precision\": 11, \"time\": \"+1867-05-15T00:00:00Z\", \"timezone\": 0}}, \"hash\": \"13a01144ca49c9b78cb81de2c22227f336f47767\", \"property\": \"P580\", \"snaktype\": \"value\"}]}",
+        "explanation": "Wikidata records a single active capital value that differs from the queried object.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q16",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T0806",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "Wikidata item Q16 has P38 (currency) statement target(s) Q1104069; queried object is Q4917. Retrieved statement context: target Q1104069: rank=normal, no qualifiers",
+        "explanation": "Wikidata does not show the queried object among its currency values, but the retrieved statements do not justify concluding that the claim is false.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q16",
+        "evidence_status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+        "triple_id": "T0807",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Most popular food' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": "",
+        "evidence_status": "UNSUPPORTED_RELATION"
+    },
+    {
+        "triple_id": "T0808",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Friendliest city' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": "",
+        "evidence_status": "UNSUPPORTED_RELATION"
+    },
+    {
+        "triple_id": "T0901",
+        "verdict": "FACTUALLY_CORRECT",
+        "confidence": 0.9,
+        "evidence": "Wikidata item Q408 (Australia; description: country in Oceania) has P36 (capital) statement for item Q3114 (Canberra; description: capital city of Australia); rank=preferred, qualifiers={\"P580\": [{\"datatype\": \"time\", \"datavalue\": {\"type\": \"time\", \"value\": {\"after\": 0, \"before\": 0, \"calendarmodel\": \"http://www.wikidata.org/entity/Q1985727\", \"precision\": 11, \"time\": \"+1927-05-09T00:00:00Z\", \"timezone\": 0}}, \"hash\": \"7f247bfeee0d990d64d105fb9bf97e13aa6ed457\", \"property\": \"P580\", \"snaktype\": \"value\"}]}.",
+        "explanation": "Resolved 'Australia' to Q408 and 'Canberra' to Q3114 using exact English label 'Australia' and exact English label 'Canberra'. The retrieved Wikidata statement directly matches the claim.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q408",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T0902",
+        "verdict": "FACTUALLY_CORRECT",
+        "confidence": 0.9,
+        "evidence": "Wikidata item Q408 (Australia; description: country in Oceania) has P38 (currency) statement for item Q259502 (Australian dollar; description: official currency of Australia; also officially used in Kiribati, Nauru, and Tuvalu); rank=preferred, qualifiers={\"P1365\": [{\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q783373\", \"numeric-id\": 783373}}, \"hash\": \"503b53a9d9dacb3685c2fdc719620495937faab5\", \"property\": \"P1365\", \"snaktype\": \"value\"}], \"P1366\": [{\"datatype\": \"wikibase-item\", \"hash\": \"432e7e30a610ab41c08ee1ca47a9da9ce0742493\", \"property\": \"P1366\", \"snaktype\": \"novalue\"}], \"P580\": [{\"datatype\": \"time\", \"datavalue\": {\"type\": \"time\", \"value\": {\"after\": 0, \"before\": 0, \"calendarmodel\": \"http://www.wikidata.org/entity/Q1985727\", \"precision\": 11, \"time\": \"+1966-02-14T00:00:00Z\", \"timezone\": 0}}, \"hash\": \"f97f331df0bc489affcb35d3b8020eb0a634bb05\", \"property\": \"P580\", \"snaktype\": \"value\"}]}.",
+        "explanation": "Resolved 'Australia' to Q408 and 'Australian dollar' to Q259502 using exact English label 'Australia' and exact English label 'Australian dollar'. The retrieved Wikidata statement directly matches the claim.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q408",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T0903",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Sydney', and 3 are type-compatible; the entity is ambiguous.",
+        "evidence_source": "",
+        "evidence_status": "AMBIGUOUS_ENTITY"
+    },
+    {
+        "triple_id": "T0904",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Oceania', but at least one competing candidate's type could not be established from P31/P279 evidence; the entity remains ambiguous.",
+        "evidence_source": "",
+        "evidence_status": "AMBIGUOUS_ENTITY"
+    },
+    {
+        "triple_id": "T0905",
+        "verdict": "FACTUALLY_INCORRECT",
+        "confidence": 0.8,
+        "evidence": "Wikidata item Q408 has P36 (capital) statement target(s) Q3114; queried object is Q3141. Retrieved statement context: target Q3114: rank=preferred, qualifiers={\"P580\": [{\"datatype\": \"time\", \"datavalue\": {\"type\": \"time\", \"value\": {\"after\": 0, \"before\": 0, \"calendarmodel\": \"http://www.wikidata.org/entity/Q1985727\", \"precision\": 11, \"time\": \"+1927-05-09T00:00:00Z\", \"timezone\": 0}}, \"hash\": \"7f247bfeee0d990d64d105fb9bf97e13aa6ed457\", \"property\": \"P580\", \"snaktype\": \"value\"}]}",
+        "explanation": "Wikidata records a single active capital value that differs from the queried object.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q408",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T0906",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "Wikidata item Q408 has P38 (currency) statement target(s) Q259502; queried object is Q1472704. Retrieved statement context: target Q259502: rank=preferred, qualifiers={\"P1365\": [{\"datatype\": \"wikibase-item\", \"datavalue\": {\"type\": \"wikibase-entityid\", \"value\": {\"entity-type\": \"item\", \"id\": \"Q783373\", \"numeric-id\": 783373}}, \"hash\": \"503b53a9d9dacb3685c2fdc719620495937faab5\", \"property\": \"P1365\", \"snaktype\": \"value\"}], \"P1366\": [{\"datatype\": \"wikibase-item\", \"hash\": \"432e7e30a610ab41c08ee1ca47a9da9ce0742493\", \"property\": \"P1366\", \"snaktype\": \"novalue\"}], \"P580\": [{\"datatype\": \"time\", \"datavalue\": {\"type\": \"time\", \"value\": {\"after\": 0, \"before\": 0, \"calendarmodel\": \"http://www.wikidata.org/entity/Q1985727\", \"precision\": 11, \"time\": \"+1966-02-14T00:00:00Z\", \"timezone\": 0}}, \"hash\": \"f97f331df0bc489affcb35d3b8020eb0a634bb05\", \"property\": \"P580\", \"snaktype\": \"value\"}]}",
+        "explanation": "Wikidata does not show the queried object among its currency values, but the retrieved statements do not justify concluding that the claim is false.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q408",
+        "evidence_status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+        "triple_id": "T0907",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Most popular food' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": "",
+        "evidence_status": "UNSUPPORTED_RELATION"
+    },
+    {
+        "triple_id": "T0908",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Friendliest city' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": "",
+        "evidence_status": "UNSUPPORTED_RELATION"
+    },
+    {
+        "triple_id": "T1001",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "Wikidata returned multiple exact English-label matches for 'Brasília', and 2 are type-compatible; the entity is ambiguous.",
+        "evidence_source": "",
+        "evidence_status": "AMBIGUOUS_ENTITY"
+    },
+    {
+        "triple_id": "T1002",
+        "verdict": "FACTUALLY_CORRECT",
+        "confidence": 0.9,
+        "evidence": "Wikidata item Q155 (Brazil; description: country in South America) has P38 (currency) statement for item Q173117 (Brazilian real; description: Brazilian currency since 1994); rank=preferred, qualifiers={\"P580\": [{\"datatype\": \"time\", \"datavalue\": {\"type\": \"time\", \"value\": {\"after\": 0, \"before\": 0, \"calendarmodel\": \"http://www.wikidata.org/entity/Q1985727\", \"precision\": 11, \"time\": \"+1994-07-01T00:00:00Z\", \"timezone\": 0}}, \"hash\": \"ddf817edf9c07f2fe933beb14535b646b8262519\", \"property\": \"P580\", \"snaktype\": \"value\"}]}.",
+        "explanation": "Resolved 'Brazil' to Q155 and 'Brazilian real' to Q173117 using exact English label 'Brazil' and exact English label 'Brazilian real'. The retrieved Wikidata statement directly matches the claim.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q155",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T1003",
+        "verdict": "FACTUALLY_CORRECT",
+        "confidence": 0.9,
+        "evidence": "Wikidata item Q155 (Brazil; description: country in South America) has P13574 (most populous urban area) statement for item Q174 (São Paulo; description: largest city of Brazil, and capital of the State of São Paulo); rank=normal, no qualifiers.",
+        "explanation": "Resolved 'Brazil' to Q155 and 'São Paulo' to Q174 using exact English label 'Brazil' and exact English label 'São Paulo'. The retrieved Wikidata statement directly matches the claim.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q155",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T1004",
+        "verdict": "FACTUALLY_CORRECT",
+        "confidence": 0.9,
+        "evidence": "Wikidata item Q155 (Brazil; description: country in South America) has P30 (continent) statement for item Q18 (South America; description: continent located mainly in the southwestern quadrant of the Earth); rank=normal, no qualifiers.",
+        "explanation": "Resolved 'Brazil' to Q155 and 'South America' to Q18 using exact English label 'Brazil' and exact English label 'South America'. The retrieved Wikidata statement directly matches the claim.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q155",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T1005",
+        "verdict": "FACTUALLY_INCORRECT",
+        "confidence": 0.8,
+        "evidence": "Wikidata item Q155 has P36 (capital) statement target(s) Q2844; queried object is Q8678. Retrieved statement context: target Q2844: rank=preferred, qualifiers={\"P580\": [{\"datatype\": \"time\", \"datavalue\": {\"type\": \"time\", \"value\": {\"after\": 0, \"before\": 0, \"calendarmodel\": \"http://www.wikidata.org/entity/Q1985727\", \"precision\": 11, \"time\": \"+1960-04-22T00:00:00Z\", \"timezone\": 0}}, \"hash\": \"2ea608f2aeef7a848a7e37fb78b493fc84146fd8\", \"property\": \"P580\", \"snaktype\": \"value\"}]}",
+        "explanation": "Wikidata records a single active capital value that differs from the queried object.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q155",
+        "evidence_status": "OK"
+    },
+    {
+        "triple_id": "T1006",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "Wikidata item Q155 has P38 (currency) statement target(s) Q173117; queried object is Q115236002. Retrieved statement context: target Q173117: rank=preferred, qualifiers={\"P580\": [{\"datatype\": \"time\", \"datavalue\": {\"type\": \"time\", \"value\": {\"after\": 0, \"before\": 0, \"calendarmodel\": \"http://www.wikidata.org/entity/Q1985727\", \"precision\": 11, \"time\": \"+1994-07-01T00:00:00Z\", \"timezone\": 0}}, \"hash\": \"ddf817edf9c07f2fe933beb14535b646b8262519\", \"property\": \"P580\", \"snaktype\": \"value\"}]}",
+        "explanation": "Wikidata does not show the queried object among its currency values, but the retrieved statements do not justify concluding that the claim is false.",
+        "evidence_source": "https://www.wikidata.org/wiki/Q155",
+        "evidence_status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+        "triple_id": "T1007",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Most popular food' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": "",
+        "evidence_status": "UNSUPPORTED_RELATION"
+    },
+    {
+        "triple_id": "T1008",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.0,
+        "evidence": "",
+        "explanation": "The relation 'Friendliest city' has no configured Wikidata property mapping; no factual verdict was inferred.",
+        "evidence_source": "",
+        "evidence_status": "UNSUPPORTED_RELATION"
+    }
+]

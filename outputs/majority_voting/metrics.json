@@ -1,19 +1,36 @@
 {
-    "accuracy": 0.4375,
-    "precision_macro": 0.3269230769230769,
-    "recall_macro": 0.4375,
-    "f1_macro": 0.3319327731092437,
+    "accuracy": 0.6875,
+    "precision_macro": 0.6111111111111112,
+    "recall_macro": 0.65,
+    "f1_macro": 0.5913461538461539,
+    "per_class": {
+        "FACTUALLY_INCORRECT": {
+            "precision": 1.0,
+            "recall": 0.6,
+            "f1": 0.75
+        },
+        "INSUFFICIENT_EVIDENCE": {
+            "precision": 0.4444444444444444,
+            "recall": 1.0,
+            "f1": 0.6153846153846154
+        },
+        "SOURCE_SUPPORTED": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+        },
+        "TRUE_BUT_SOURCE_UNSUPPORTED": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+        }
+    },
     "test_samples": 16,
     "test_source_documents": 2,
     "voting_rules": {
-        "agent1_supported": "SOURCE_SUPPORTED",
-        "agent1_contradicted": "INSUFFICIENT_EVIDENCE",
-        "agent1_not_mentioned": "ABSTAIN",
-        "agent2_factually_correct": "SOURCE_SUPPORTED if Agent 1 supports it; otherwise TRUE_BUT_SOURCE_UNSUPPORTED",
-        "agent2_factually_incorrect": "FACTUALLY_INCORRECT",
-        "agent2_insufficient": "ABSTAIN",
-        "agent3_conflict": "INSUFFICIENT_EVIDENCE",
-        "agent3_consistent": "ABSTAIN",
-        "agent3_uncertain": "ABSTAIN"
+        "source_supported": "Agent 1 SUPPORTED (corroborated by Agent 2 FACTUALLY_CORRECT); ignores Agent 3 CONFLICT alone",
+        "true_but_source_unsupported": "Agent 2 FACTUALLY_CORRECT (status OK) when Agent 1 is NOT_MENTIONED or missing",
+        "factually_incorrect": "Agent 2 FACTUALLY_INCORRECT (status OK), or corroborated Agent 1 CONTRADICTED + Agent 3 CONFLICT",
+        "insufficient_evidence": "Agent 1 CONTRADICTED alone, Agent 3 CONFLICT alone, Agent 2 non-OK status, conflicting evidence, or ties"
     }
 }

@@ -177,9 +177,9 @@ Full results saved to: `outputs/source_verification/full_dataset_results.json`
 
 | File | Description |
 |---|---|
-| `extract_features.py` | Extracts numerical features from all three agents |
-| `train_ann.py` | Trains and evaluates the ANN model |
-| `majority_voting.py` | Implements the agent voting baseline |
+| `features/extract_features.py` | Extracts numerical features from all three agents |
+| `models/train_ann.py` | Trains and evaluates the ANN model |
+| `evaluation/majority_voting.py` | Implements the agent voting baseline |
 | `outputs/feature_extraction/features.csv` | Extracted dataset containing 80 triples |
 | `outputs/feature_extraction/feature_columns.json` | ANN feature column definitions |
 | `outputs/feature_extraction/source_verification.json` | Source agent results |

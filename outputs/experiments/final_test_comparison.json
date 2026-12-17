@@ -1,0 +1,134 @@
+[
+  {
+    "model": "Compact_ANN_15_8_4 (48/16 split)",
+    "accuracy": 0.75,
+    "precision_macro": 0.625,
+    "recall_macro": 0.7,
+    "f1_macro": 0.6388888888888888,
+    "confusion_matrix": [
+      [
+        4,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "model": "LogReg_C0.5_bal (64 train+val)",
+    "accuracy": 0.9375,
+    "precision_macro": 0.9375,
+    "recall_macro": 0.95,
+    "f1_macro": 0.9365079365079365,
+    "confusion_matrix": [
+      [
+        4,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        3
+      ]
+    ]
+  },
+  {
+    "model": "SVM_rbf_C1.0 (64 train+val)",
+    "accuracy": 0.9375,
+    "precision_macro": 0.9375,
+    "recall_macro": 0.95,
+    "f1_macro": 0.9365079365079365,
+    "confusion_matrix": [
+      [
+        4,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        3
+      ]
+    ]
+  },
+  {
+    "model": "RF_d3_n100 (64 train+val)",
+    "accuracy": 0.9375,
+    "precision_macro": 0.9375,
+    "recall_macro": 0.95,
+    "f1_macro": 0.9365079365079365,
+    "confusion_matrix": [
+      [
+        4,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        3
+      ]
+    ]
+  }
+]

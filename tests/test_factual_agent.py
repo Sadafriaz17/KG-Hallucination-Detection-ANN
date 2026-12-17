@@ -817,14 +817,14 @@ def test_wikidata_single_unqualified_capital_mismatch_is_incorrect(
 def test_wikidata_qualified_capital_mismatch_is_not_overstated(monkeypatch):
     client = _wikidata_client(
         monkeypatch,
-        [_claim("Q1362", qualifiers={"P580": [{"somevalue": {}}]})],
+        [_claim("Q1362", qualifiers={"P585": [{"somevalue": {}}]})],
     )
 
     result = client.verify_claim("Pakistan", "Capital", "Lahore")
 
     assert result.verdict == "INSUFFICIENT_EVIDENCE"
     assert result.evidence
-    assert "P580" in result.evidence
+    assert "P585" in result.evidence
 
 
 def test_preferred_rank_takes_precedence_over_normal_capital_statement(
@@ -1035,6 +1035,8 @@ def test_ambiguous_object_city_candidates_prevent_verdict(monkeypatch):
 
     assert result.verdict == "INSUFFICIENT_EVIDENCE"
     assert result.evidence_status == "AMBIGUOUS_ENTITY"
+
+
     assert "ambiguous" in result.explanation.casefold()
 
 
@@ -1356,3 +1358,378 @@ def test_novalue_p279_on_competing_candidate_resolves_as_incompatible(monkeypatc
 
     assert result.verdict == "FACTUALLY_CORRECT"
     assert result.evidence_status == "OK"
+
+
+def test_p17_disambiguates_multiple_global_city_matches(monkeypatch):
+    client = _wikidata_client(monkeypatch, [_claim("Q1362")])
+
+    def mock_request(params):
+        if params["action"] == "wbsearchentities":
+            if params["search"] == "Islamabad":
+                return {"search": [
+                    {"id": "Q1362", "label": "Islamabad"},
+                    {"id": "Q1363", "label": "Islamabad"},
+                ]}
+            return {"search": [{"id": "Q843", "label": "Pakistan"}]}
+        return {
+            "entities": {
+                "Q843": {"claims": {"P31": [_claim("Q6256")], "P36": [_claim("Q1362")]}},
+                "Q1362": {"claims": {"P31": [_claim("Q515")], "P17": [_claim("Q843")]}},
+                "Q1363": {"claims": {"P31": [_claim("Q515")], "P17": [_claim("Q668")]}},
+            }
+        }
+
+    monkeypatch.setattr(client, "_request_json", mock_request)
+    result = client.verify_claim("Pakistan", "Capital", "Islamabad")
+
+    assert result.verdict == "FACTUALLY_CORRECT"
+    assert result.evidence_status == "OK"
+    assert "Q1362" in result.evidence
+
+
+def test_p17_preserves_ambiguity_when_zero_or_multiple_country_matches(monkeypatch):
+    for p17_q1363 in ("Q668", "Q843"):
+        client = _wikidata_client(monkeypatch, [_claim("Q1362")])
+
+        def mock_request(params, q1363_country=p17_q1363):
+            if params["action"] == "wbsearchentities":
+                if params["search"] == "Islamabad":
+                    return {"search": [
+                        {"id": "Q1362", "label": "Islamabad"},
+                        {"id": "Q1363", "label": "Islamabad"},
+                    ]}
+                return {"search": [{"id": "Q843", "label": "Pakistan"}]}
+            q1362_country = "Q668" if q1363_country == "Q668" else "Q843"
+            return {
+                "entities": {
+                    "Q843": {"claims": {"P31": [_claim("Q6256")], "P36": [_claim("Q1362")]}},
+                    "Q1362": {"claims": {"P31": [_claim("Q515")], "P17": [_claim("Q843")]}},
+                    "Q1363": {"claims": {"P31": [_claim("Q515")], "P17": [_claim(q1363_country)]}},
+                }
+            }
+
+        if p17_q1363 == "Q668":
+            def zero_match(params):
+                res = mock_request(params, "Q668")
+                if "entities" in res:
+                    res["entities"]["Q1362"]["claims"]["P17"] = [_claim("Q668")]
+                return res
+            monkeypatch.setattr(client, "_request_json", zero_match)
+        else:
+            monkeypatch.setattr(client, "_request_json", mock_request)
+
+        result = client.verify_claim("Pakistan", "Capital", "Islamabad")
+        assert result.verdict == "INSUFFICIENT_EVIDENCE"
+        assert result.evidence_status == "AMBIGUOUS_ENTITY"
+
+
+def test_active_p580_capital_mismatch_is_factually_incorrect(monkeypatch):
+    client = _wikidata_client(
+        monkeypatch,
+        [_claim("Q1362", rank="preferred", qualifiers={"P580": [{"time": "+1967-08-14T00:00:00Z"}]})],
+    )
+
+    result = client.verify_claim("Pakistan", "Capital", "Lahore")
+
+    assert result.verdict == "FACTUALLY_INCORRECT"
+    assert result.evidence_status == "OK"
+
+
+@pytest.mark.parametrize("qualifier_pid", ["P582", "P585"])
+def test_p582_and_p585_restrict_capital_mismatch(monkeypatch, qualifier_pid):
+    client = _wikidata_client(
+        monkeypatch,
+        [_claim("Q1362", qualifiers={qualifier_pid: [{"time": "+1967-08-14T00:00:00Z"}]})],
+    )
+
+    result = client.verify_claim("Pakistan", "Capital", "Lahore")
+
+    assert result.verdict == "INSUFFICIENT_EVIDENCE"
+
+
+def test_multiple_preferred_statements_same_target_qid_refute_mismatch(monkeypatch):
+    client = _wikidata_client(
+        monkeypatch,
+        [
+            _claim("Q1362", rank="preferred", qualifiers={"P580": [{"time": "+1967-08-14T00:00:00Z"}]}),
+            _claim("Q1362", rank="preferred"),
+        ],
+    )
+
+    result = client.verify_claim("Pakistan", "Capital", "Lahore")
+
+    assert result.verdict == "FACTUALLY_INCORRECT"
+    assert result.evidence_status == "OK"
+
+
+def test_conflicting_active_capital_targets_remain_insufficient(monkeypatch):
+    client = _wikidata_client(
+        monkeypatch,
+        [
+            _claim("Q1362", rank="preferred"),
+            _claim("Q9999", rank="preferred"),
+        ],
+    )
+
+    result = client.verify_claim("Pakistan", "Capital", "Lahore")
+
+    assert result.verdict == "INSUFFICIENT_EVIDENCE"
+
+
+def test_cirrussearch_too_busy_retries_and_succeeds(monkeypatch):
+    attempts = {"count": 0}
+
+    def mock_urlopen(request, timeout):
+        attempts["count"] += 1
+        body = (
+            b'{"error": {"code": "cirrussearch-too-busy-error", "info": "busy"}}'
+            if attempts["count"] == 1
+            else b'{"search": []}'
+        )
+        return type("Response", (), {
+            "__enter__": lambda self: self,
+            "__exit__": lambda self, *args: None,
+            "read": lambda self: body,
+        })()
+
+    monkeypatch.setattr(
+        "agents.factual_verification.factual_agent.urlopen", mock_urlopen
+    )
+    monkeypatch.setattr(
+        "agents.factual_verification.factual_agent.time.sleep", lambda _: None
+    )
+    client = WikidataClient(max_retries=1)
+
+    assert client._request_json({"action": "wbsearchentities"}) == {"search": []}
+    assert attempts["count"] == 2
+    assert client.stats["retries"] == 1
+
+
+def test_cirrussearch_too_busy_retry_exhaustion_reports_api_error(monkeypatch, tmp_path):
+    attempts = {"count": 0}
+
+    def mock_urlopen(request, timeout):
+        attempts["count"] += 1
+        return type("Response", (), {
+            "__enter__": lambda self: self,
+            "__exit__": lambda self, *args: None,
+            "read": lambda self: b'{"error": {"code": "cirrussearch-too-busy-error", "info": "busy"}}',
+        })()
+
+    monkeypatch.setattr(
+        "agents.factual_verification.factual_agent.urlopen", mock_urlopen
+    )
+    monkeypatch.setattr(
+        "agents.factual_verification.factual_agent.time.sleep", lambda _: None
+    )
+    client = WikidataClient(max_retries=1)
+    result = FactualVerificationAgent(output_dir=tmp_path, client=client).verify(_triple())
+
+    assert attempts["count"] == 2
+    assert result.verdict == "INSUFFICIENT_EVIDENCE"
+    assert result.evidence_status == "API_ERROR"
+    assert "cirrussearch-too-busy-error" in result.explanation
+
+
+def test_p17_core_city_disambiguates_over_suburb_in_same_country(monkeypatch):
+    client = _wikidata_client(monkeypatch, [_claim("Q1362")])
+
+    def mock_request(params):
+        if params["action"] == "wbsearchentities":
+            if params["search"] == "Islamabad":
+                return {"search": [
+                    {"id": "Q1362", "label": "Islamabad"},
+                    {"id": "Q1363", "label": "Islamabad"},
+                ]}
+            return {"search": [{"id": "Q843", "label": "Pakistan"}]}
+        return {
+            "entities": {
+                "Q843": {"claims": {"P31": [_claim("Q6256")], "P36": [_claim("Q1362")]}},
+                "Q1362": {"claims": {"P31": [_claim("Q515")], "P17": [_claim("Q843")]}},
+                "Q1363": {"claims": {"P31": [_claim("Q486972")], "P17": [_claim("Q843")]}},
+            }
+        }
+
+    monkeypatch.setattr(client, "_request_json", mock_request)
+    result = client.verify_claim("Pakistan", "Capital", "Islamabad")
+
+    assert result.verdict == "FACTUALLY_CORRECT"
+    assert result.evidence_status == "OK"
+    assert "core-city disambiguation" in result.explanation
+
+
+def test_p17_two_core_cities_in_same_country_remain_ambiguous(monkeypatch):
+    client = _wikidata_client(monkeypatch, [_claim("Q1362")])
+
+    def mock_request(params):
+        if params["action"] == "wbsearchentities":
+            if params["search"] == "Islamabad":
+                return {"search": [
+                    {"id": "Q1362", "label": "Islamabad"},
+                    {"id": "Q1363", "label": "Islamabad"},
+                ]}
+            return {"search": [{"id": "Q843", "label": "Pakistan"}]}
+        return {
+            "entities": {
+                "Q843": {"claims": {"P31": [_claim("Q6256")], "P36": [_claim("Q1362")]}},
+                "Q1362": {"claims": {"P31": [_claim("Q515")], "P17": [_claim("Q843")]}},
+                "Q1363": {"claims": {"P31": [_claim("Q515")], "P17": [_claim("Q843")]}},
+            }
+        }
+
+    monkeypatch.setattr(client, "_request_json", mock_request)
+    result = client.verify_claim("Pakistan", "Capital", "Islamabad")
+
+    assert result.verdict == "INSUFFICIENT_EVIDENCE"
+    assert result.evidence_status == "AMBIGUOUS_ENTITY"
+
+
+def test_p17_two_suburbs_without_core_city_remain_ambiguous(monkeypatch):
+    client = _wikidata_client(monkeypatch, [_claim("Q1362")])
+
+    def mock_request(params):
+        if params["action"] == "wbsearchentities":
+            if params["search"] == "Islamabad":
+                return {"search": [
+                    {"id": "Q1362", "label": "Islamabad"},
+                    {"id": "Q1363", "label": "Islamabad"},
+                ]}
+            return {"search": [{"id": "Q843", "label": "Pakistan"}]}
+        return {
+            "entities": {
+                "Q843": {"claims": {"P31": [_claim("Q6256")], "P36": [_claim("Q1362")]}},
+                "Q1362": {"claims": {"P31": [_claim("Q486972")], "P17": [_claim("Q843")]}},
+                "Q1363": {"claims": {"P31": [_claim("Q486972")], "P17": [_claim("Q843")]}},
+            }
+        }
+
+    monkeypatch.setattr(client, "_request_json", mock_request)
+    result = client.verify_claim("Pakistan", "Capital", "Islamabad")
+
+    assert result.verdict == "INSUFFICIENT_EVIDENCE"
+    assert result.evidence_status == "AMBIGUOUS_ENTITY"
+
+
+def test_incompatible_exact_matches_fallback_to_unique_compatible_alias(monkeypatch):
+    client = _wikidata_client(monkeypatch, [_claim("Q1362")])
+
+    def mock_request(params):
+        if params["action"] == "wbsearchentities":
+            if params["search"] == "Pakistan":
+                return {"search": [
+                    {"id": "Q900", "label": "Pakistan"},
+                    {"id": "Q843", "label": "Islamic Republic of Pakistan", "aliases": ["Pakistan"]},
+                ]}
+            return {"search": [{"id": "Q1362", "label": "Islamabad"}]}
+        return {
+            "entities": {
+                "Q900": {"claims": {"P31": [_claim("Q3305213")]}},
+                "Q843": {"claims": {"P31": [_claim("Q6256")], "P36": [_claim("Q1362")]}},
+                "Q1362": {"claims": {"P31": [_claim("Q515")]}},
+            }
+        }
+
+    monkeypatch.setattr(client, "_request_json", mock_request)
+    result = client.verify_claim("Pakistan", "Capital", "Islamabad")
+
+    assert result.verdict == "FACTUALLY_CORRECT"
+    assert result.evidence_status == "OK"
+    assert "English alias" in result.explanation
+
+
+def test_incompatible_exact_matches_alias_fallback_preserves_ambiguity(monkeypatch):
+    client = _wikidata_client(monkeypatch, [_claim("Q1362")])
+
+    def mock_request(params):
+        if params["action"] == "wbsearchentities":
+            if params["search"] == "Pakistan":
+                return {"search": [
+                    {"id": "Q900", "label": "Pakistan"},
+                    {"id": "Q843", "label": "State A", "aliases": ["Pakistan"]},
+                    {"id": "Q844", "label": "State B", "aliases": ["Pakistan"]},
+                ]}
+            return {"search": [{"id": "Q1362", "label": "Islamabad"}]}
+        return {
+            "entities": {
+                "Q900": {"claims": {"P31": [_claim("Q3305213")]}},
+                "Q843": {"claims": {"P31": [_claim("Q6256")], "P36": [_claim("Q1362")]}},
+                "Q844": {"claims": {"P31": [_claim("Q6256")], "P36": [_claim("Q1362")]}},
+                "Q1362": {"claims": {"P31": [_claim("Q515")]}},
+            }
+        }
+
+    monkeypatch.setattr(client, "_request_json", mock_request)
+    result = client.verify_claim("Pakistan", "Capital", "Islamabad")
+
+    assert result.verdict == "INSUFFICIENT_EVIDENCE"
+    assert result.evidence_status == "AMBIGUOUS_ENTITY"
+
+
+@pytest.mark.parametrize("relation", ["Largest city", "Capital"])
+def test_competing_normal_targets_on_single_valued_relation_return_insufficient(
+    monkeypatch, relation
+):
+    client = _wikidata_client(
+        monkeypatch,
+        [_claim("Q1362"), _claim("Q11739")],
+    )
+
+    match_res = client.verify_claim("Pakistan", relation, "Islamabad")
+    absent_res = client.verify_claim("Pakistan", relation, "Islamabad")
+    # Also test querying an absent object (Q9999 not in [Q1362, Q11739])
+    client_absent = _wikidata_client(
+        monkeypatch,
+        [_claim("Q1362"), _claim("Q9999")],
+    )
+    absent_res = client_absent.verify_claim("Pakistan", relation, "Lahore")
+
+    for res in (match_res, absent_res):
+        assert res.verdict == "INSUFFICIENT_EVIDENCE"
+        assert res.evidence_status == "INSUFFICIENT_EVIDENCE"
+        assert res.evidence_source.endswith("/Q843")
+        assert "Q1362" in res.evidence
+    assert "Q11739" in match_res.evidence
+    assert "Q9999" in absent_res.evidence
+
+
+def test_single_preferred_target_overrides_competing_normal_targets(monkeypatch):
+    client = _wikidata_client(
+        monkeypatch,
+        [_claim("Q1362", rank="preferred"), _claim("Q11739", rank="normal")],
+    )
+
+    match_res = client.verify_claim("Pakistan", "Largest city", "Islamabad")
+    assert match_res.verdict == "FACTUALLY_CORRECT"
+    assert match_res.evidence_status == "OK"
+
+
+def test_restrictive_qualifier_does_not_create_competing_active_target(monkeypatch):
+    client = _wikidata_client(
+        monkeypatch,
+        [
+            _claim("Q1362", rank="normal"),
+            _claim("Q11739", rank="normal", qualifiers={"P582": [{"time": "+1960-01-01T00:00:00Z"}]}),
+        ],
+    )
+
+    res = client.verify_claim("Pakistan", "Largest city", "Islamabad")
+    assert res.verdict == "FACTUALLY_CORRECT"
+    assert res.evidence_status == "OK"
+
+
+@pytest.mark.parametrize(
+    "relation,obj",
+    [("Currency", "Pakistani rupee"), ("Official language", "Urdu")],
+)
+def test_multi_valued_currency_and_language_allow_multiple_normal_targets(
+    monkeypatch, relation, obj
+):
+    client = _wikidata_client(
+        monkeypatch,
+        [_claim("Q199"), _claim("Q586")],
+        entity_types={"Q199": "Q8142", "Q586": "Q34770"},
+    )
+
+    res = client.verify_claim("Pakistan", relation, obj)
+    assert res.verdict == "FACTUALLY_CORRECT"
+    assert res.evidence_status == "OK"
